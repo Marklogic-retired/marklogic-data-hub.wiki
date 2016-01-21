@@ -1,0 +1,36 @@
+# Design notes Jan 21
+
+Paxton and I had some discussions about planning and also design. Here are some key ideas :
+## Flow types
+We would like to have three flow options of increasing complexity:
+•	Supersimple
+•	Custom
+•	Off the rails
+
+### Supersimple
+Supersimple would use a feature where the very presence of a plugin in a directory would imply a flow. Directory structure would be something link (names TBD):
+
+ 
+
+With super-simple, you can put at most 1 plugin in each directory. The plugins will be run in the order specified (s1, s2, s3…s6). There is no need for an explicit flow.
+
+This is our ideal. If we can get 80% of the configuration to be supportable as supersimple (“drop and go”) we have a great tool.
+
+### Custom
+Here one would add an optional flow directory with a single flow specification that overrides the simple s1,s2,s3,s4,s5,s6 flow. You could conceivably run RDF extraction first to get triples from the Staged data, then use that RDF to assist with the content-transform, then persist it, then do a query to derive some precomputed aggregates and build a header with those aggregates, do another RDF extract, then persist it again.
+ 
+
+### Off the rails
+One could override everything, including the envelope construction itself. Standard plugins may not work properly, as the default envelope structure is different.
+
+Two features will support this, one we have already considered and one new feature
+1) Any plugin can be custom code (.js, .xqy, .xslt). This allows the “content-transform” plugin to do something completely arbitrary, such as execute other plugins in code (using a run-plugin() and lookup-plugin() function that is available).
+2) An implicit envelope-building plugin, that constructs the standard envelope container that all other plugins insert into, and the ability to override this by adding some code in a “offrails-custom-envelope-override” directory (the “offrails-“ prefix perhaps suggesting to our dear users that this is not a choice to be taken lightly. Or perhaps that's too cutesy.)
+<envelope>
+  <header> </header>
+  <triples> <triples>
+  <content> </content>
+  <raw> </raw>
+</envelope>
+
+This combination will allow the population of arbitrary content with an arbitrary content-transform, and remove the constraint that the transformed content goes into the typical envelope structure. This arbitrary code can call plugins if needed, or not.
