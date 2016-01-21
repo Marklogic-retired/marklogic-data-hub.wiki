@@ -41,13 +41,15 @@ Example: You could conceivably run RDF extraction first to get triples from the 
 One could override everything, including the envelope construction itself. Standard plugins may not work properly, as the default envelope structure is different.
 
 Two features will support this, one we have already considered and one new feature
+
 1) Any plugin can be custom code (.js, .xqy, .xslt). This allows the “content-transform” plugin to do something completely arbitrary, such as execute other plugins in code (using a run-plugin() and lookup-plugin() function that is available).
+
 2) An implicit envelope-building plugin, that constructs the standard envelope container that all other plugins insert into, and the ability to override this by adding some code in a “offrails-custom-envelope-override” directory (the “offrails-“ prefix perhaps suggesting to our dear users that this is not a choice to be taken lightly. Or perhaps that's too cutesy.)
-<envelope>
-  <header> </header>
-  <triples> <triples>
-  <content> </content>
-  <raw> </raw>
-</envelope>
+    <envelope>
+       <header> </header>
+       <triples> <triples>
+       <content> </content>
+       <raw> </raw>
+    </envelope>
 
 This combination will allow the population of arbitrary content with an arbitrary content-transform, and remove the constraint that the transformed content goes into the typical envelope structure. This arbitrary code can call plugins if needed, or not.
