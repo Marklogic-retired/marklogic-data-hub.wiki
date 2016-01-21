@@ -11,10 +11,10 @@ We would like to have three flow options of increasing complexity:
 Supersimple would use a feature where the very presence of a plugin in a directory would imply a flow. Directory structure would be something link (names TBD):
 
     - EmployeeFlow
-      -- s1-collectors
+      -- s1-collector
       -- s2-content-transforms
-      -- s3-rdf-extract       // maybe we should refer to "triples" and not imply actual RDF format?
-      -- s4-header-extract
+      -- s3-rdf-extracts       // maybe we should refer to "triples" and not imply actual RDF format?
+      -- s4-header-extracts
       -- s5-validations
       -- s6-secureAndPersist
 
@@ -30,10 +30,10 @@ Example: You could conceivably run RDF extraction first to get triples from the 
  
     - EmployeeFlow
       -- custom-flow
-      -- s1-collectors
+      -- s1-collector
       -- s2-content-transforms
-      -- s3-rdf-extract       // maybe we should refer to "triples" and not imply actual RDF format?
-      -- s4-header-extract
+      -- s3-rdf-extracts       // maybe we should refer to "triples" and not imply actual RDF format?
+      -- s4-header-extracts
       -- s5-validations
       -- s6-secureAndPersist
 
