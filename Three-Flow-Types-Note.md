@@ -10,7 +10,14 @@ We would like to have three flow options of increasing complexity:
 ### Supersimple
 Supersimple would use a feature where the very presence of a plugin in a directory would imply a flow. Directory structure would be something link (names TBD):
 
- 
+- EmployeeFlow
+  -- s1-collectors
+  -- s2-content-transforms
+  -- s3-rdf-extract       // maybe we should refer to "triples" and not imply actual RDF format?
+  -- s4-header-extract
+  -- s5-validations
+  -- s6-secureAndPersist
+
 
 With super-simple, you can put at most 1 plugin in each directory. The plugins will be run in the order specified (s1, s2, s3…s6). There is no need for an explicit flow.
 
