@@ -1,0 +1,2 @@
+
+[[Supersimple QuickStart Use Case]] - A use case that uses only the simpler flow type (drop and go config) and QuickStart GUI interactions rather than scripts or integration. Use case covers downloading to REST service exposure.
