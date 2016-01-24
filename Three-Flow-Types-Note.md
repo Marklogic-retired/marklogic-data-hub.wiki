@@ -17,9 +17,14 @@ Supersimple would use a feature where the very presence of a plugin in a directo
       -- s4-header-extracts
       -- s5-validations
       -- s6-secureAndPersist
+      -- s7-egress
+        -- document-transforms
+        -- search-options
+        -- REST-extensions
 
+With super-simple, developer-users can put at most 1 plugin in each directory. The plugins will be run in the order specified (s1, s2, s3…s6). There is no need for an explicit flow. 
 
-With super-simple, you can put at most 1 plugin in each directory. The plugins will be run in the order specified (s1, s2, s3…s6). There is no need for an explicit flow.
+The s7-egress configuration items will not be run by the flow, but will be the final step as data is extracted from the system. Order does not matter for those, and there can be multiple plugins per directory.
 
 This is our ideal. If we can get 80% of the configuration to be supportable as supersimple (“drop and go”) we have a great tool.
 
@@ -36,6 +41,10 @@ Example: You could conceivably run RDF extraction first to get triples from the 
       -- s4-header-extracts
       -- s5-validations
       -- s6-secureAndPersist
+      -- s7-egress
+        -- document-transforms
+        -- search-options
+        -- REST-extensions
 
 ### Off the rails
 One could override everything, including the envelope construction itself. Standard plugins may not work properly, as the default envelope structure is different.
