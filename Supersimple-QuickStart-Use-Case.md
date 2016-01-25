@@ -8,19 +8,20 @@ This use case illustrates that the “Supersimple” approach is actually quite 
 
 This sequence of steps is fairly generic, but chooses one particular order of operations through the system, without any customized flows, multiple plugins of a single type (e.g. 2 RDF extracts), Java plugins, scripted deployment, integration into a custom Java app, or other features outside the Supersimple approach. Despite its breadth, this use case fits the “Supersimple” paradigm where code and configuration is dropped into the right place and “just works.”
 
-1.Download + Install
+1. Download + Install
   1. Download MarkLogic + DataHub in a Box (equivalently QuickStart)
-  2. Install MarkLogic via the Wizard. Configure the admin user
-  3. Unzip/DHIB
-  4. Run the dhib-setup script 
+  1. Install MarkLogic via the Wizard. Configure the admin user
+  1. Run the dhib-setup script 
     1. Spring Boot sets up and starts a Tomcat instance 
+
 2. Initial deployment + Scaffolding
   1. Developer opens the QuickStart GUI at <host>:8080
-  2. GUI shows DHIB not installed, and ML version is acceptable (v8.0+)
-  3. Deploy Framework to ML by clicking a button on QuickStart
+  1. GUI shows DHIB not installed, and ML version is acceptable (v8.0+)
+  1. Deploy Framework to ML by clicking a button on QuickStart
     1. [implementation: DHIB ML libraries are in the .jar, and accessible to Tomcat]
-    2. [implementation: ml-app-deployer is used to push code, set up Staging+Prod DBs, add any default indexes, security, users etc.]
-    3. [includes setup of default REST server, REST API.]
+    1. [implementation: ml-app-deployer is used to push code, set up Staging+Prod DBs, add any default indexes, security, users etc.]
+    1. [includes setup of default REST server, REST API.]
+
 3. Data Hub Development Setup
   1.	User Specifies “User Plugin” Area on the server file-system
     1.	[or allow uploads from their local machine, if working remotely?]
@@ -31,13 +32,13 @@ This sequence of steps is fairly generic, but chooses one particular order of op
   1. Conformance (Staged data Production data)
     1. Drop in a conform transform to the Staging Prod domain
       1. Initially support .xqy transforms. Later .js, .xslt or .template files)
-  2. Deploy code during development to enable testing
-  3. Test the transform via an automatically-created Test GUI on QS console
-    1. [existence of a transform auto configures a testing REST endpoint. User browses to sample Staged data and uses it to test the transform]
-    2. Staging (Raw inputs  ingested Staging DB)
+    1. Deploy code during development to enable testing
+    1. Test the transform via an automatically-created Test GUI on QS console
+      1. [existence of a transform auto configures a testing REST endpoint. User browses to sample Staged data and uses it to test the transform]
+  2. Staging (Raw inputs  ingested Staging DB)
       1. Set up configuration to drive ingest 
         1. mostly mlcp properties. Mlcp ingest transform will be hardcoded to the plugin controller. Main parameters will be data location, data type (.zip, .csv, etc.)
-    3. Deploy the User Flows for this Domain (QS GUI shows all flows, allows deploy)
+  3. Deploy both User Flows for Ingest and Conformance (QS GUI shows all flows, allows deploy of each or all)
 
 5. Flow execution and Testing
   1.Run the raw ingest against the specified dir
