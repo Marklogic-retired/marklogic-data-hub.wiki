@@ -78,6 +78,7 @@ This sequence of steps is fairly generic, but chooses one particular order of op
   1. Build headless versions of tasks to allow automation, testing, CI/CD. Use DHIB-lib.jar
     1. Because any task in QuickStart delegates to DHIB-lib.jar, headless processes can do anything that is listed above.
   1. Set up mlcp (or later, Data Movement SDK) script to ingest data, and run from the command line.
+    1. Noted above: QuickStart can produce some mlcp properties as a convenience. We may also provide a wrapper shell script for mlcp that specifies the Raw to Staging plugin runner as the mlcp "transform" module.
   1. Build scripts or gradle tasks to run ingest, conform and tests
 
 
