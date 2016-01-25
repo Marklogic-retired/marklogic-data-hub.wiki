@@ -14,7 +14,7 @@ This sequence of steps is fairly generic, but chooses one particular order of op
   1. Run the dhib-setup script 
     1. Spring Boot sets up and starts a Tomcat instance 
 
-2. Initial deployment + Scaffolding
+2. Initial deployment 
   1. Developer opens the QuickStart GUI at <host>:8080
   1. GUI shows DHIB not installed, and ML version is acceptable (v8.0+)
   1. Deploy Framework to ML by clicking a button on QuickStart
@@ -22,31 +22,34 @@ This sequence of steps is fairly generic, but chooses one particular order of op
     1. [implementation: ml-app-deployer is used to push code, set up Staging+Prod DBs, add any default indexes, security, users etc.]
     1. [includes setup of default REST server, REST API.]
 
-3. Data Hub Development Setup
+3. Generate Data Hub Scaffolding
   1.	User Specifies “User Plugin” Area on the server file-system
-    1.	[or allow uploads from their local machine, if working remotely?]
   2. Click a button on QS to create a new Data Domain (e.g. “Customers” or “Shipments”)
-    1.	This will deploy scaffolding (2 sets of empty plugin directories) in the User Plugin area. One set for Raw data to Staging, one set for Staged data to Prod
+    1.	This will deploy scaffolding (a set of empty plugin directories) in the User Plugin area. User must specify if the flow is Raw data to Staging, or Staged data to Prod. It should be possible to have many Raw flows in particular within one domain since there may be many raw data sets being integrated per domain.
+      
 
 4. Data Hub Development
-  1. Conformance (Staged data Production data)
-    1. Drop in a conform transform to the Staging Prod domain
+  1. Conformance (Staged data -> Production data)
+    1. Drop in a conform transform to the Staging -> Prod domain
       1. Initially support .xqy transforms. Later .js, .xslt or .template files)
-    1. Deploy code during development to enable testing
+    1. Deploy plugins (often code) during development to enable testing, by hitting the right button on QuickStart
     1. Test the transform via an automatically-created Test GUI on QS console
       1. [existence of a transform auto configures a testing REST endpoint. User browses to sample Staged data and uses it to test the transform]
-  1. Staging (Raw inputs  ingested Staging DB)
-      1. Set up configuration to drive ingest 
-        1. mostly mlcp properties. Mlcp ingest transform will be hardcoded to the plugin controller. Main parameters will be data location, data type (.zip, .csv, etc.)
-  1. Deploy both User Flows for Ingest and Conformance (QS GUI shows all flows, allows deploy of each or all)
+      1. _Someday/TODO: if user pastes a sample input and verifies the output is as desired, save that input/output pair as a Test that is part of the overall test suite. Automated test directories and config TBD._
 
 5. Flow execution and Testing
-  1. Run the raw ingest against the specified dir  
-    1.  QS GUI allows user to run a flow. Recall the ingest config allows an internal mlcp component to drive the ingest.
-  1. Run the Conformance flow (again via button in QS)
+  1. Staging (Raw inputs ingested -> Staging DB)
+      1. QuickStart feature to browse to a folder of data, pick a raw ingest flow, and ingest all data.
+        1. Likely run mlcp internally. Ideally infer most mlcp props. Mlcp ingest transform will be hardcoded to the raw plugin controller. The idea here is to allow easy GUI-driven data loading for development and testing per QuickStart.
+          1. Nice to have a button to generate some mlcp props so if someone wants to script as mlcp job that's easier.
+  1. Augment the Conformance flow with a Collector
+    1. Collectors identify the URIs of the Staged data to send to the conformance transform as input.
+  1. Test the Conformance Collector via an auto-generated test page that shows the first 1,000 URIs/items output.
+  1. Run the Conformance flow now that there is Staged data to use as inputs (again via button in QS)
 
 6. View/test the REST services (QS and/or REST testing tool)
   1. [Note that deployment step 2)c)iii) set up the REST API, so conformed data is now available
+  1. Test via both standard REST tools (external) and pages to list and click on the REST endpoints, specifying parameters. GUI-based alternative to curl/wget/POSTman. [may be too much scope since POSTMan etc. works - then again, having Tomcat running may make this much easier for us]
 
 7. Create a REST Extension
   1. This will wrap the existing REST Extension capability of the REST API. 
@@ -71,7 +74,11 @@ This sequence of steps is fairly generic, but chooses one particular order of op
     1. See  https://docs.marklogic.com/guide/rest-dev/transforms#id_31705 
   4. Test the custom REST Extension
 
-
+12. Move beyond QuickStart
+  1. Build headless versions of tasks to allow automation, testing, CI/CD. Use DHIB-lib.jar
+    1. Because any task in QuickStart delegates to DHIB-lib.jar, headless processes can do anything that is listed above.
+  1. Set up mlcp (or later, Data Movement SDK) script to ingest data, and run from the command line.
+  1. Build scripts or gradle tasks to run ingest, conform and tests
 
 
 
