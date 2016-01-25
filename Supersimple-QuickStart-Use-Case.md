@@ -28,7 +28,7 @@ This sequence of steps is fairly generic, but chooses one particular order of op
   2. Click a button on QS to create a new Data Domain (e.g. “Customers” or “Shipments”)
     1.	This will deploy scaffolding (2 sets of empty plugin directories) in the User Plugin area. One set for Raw data to Staging, one set for Staged data to Prod
 
-4.Data Hub Development
+4. Data Hub Development
   1. Conformance (Staged data Production data)
     1. Drop in a conform transform to the Staging Prod domain
       1. Initially support .xqy transforms. Later .js, .xslt or .template files)
@@ -38,15 +38,15 @@ This sequence of steps is fairly generic, but chooses one particular order of op
   1. Staging (Raw inputs  ingested Staging DB)
       1. Set up configuration to drive ingest 
         1. mostly mlcp properties. Mlcp ingest transform will be hardcoded to the plugin controller. Main parameters will be data location, data type (.zip, .csv, etc.)
-  1.Deploy both User Flows for Ingest and Conformance (QS GUI shows all flows, allows deploy of each or all)
+  1. Deploy both User Flows for Ingest and Conformance (QS GUI shows all flows, allows deploy of each or all)
 
 5. Flow execution and Testing
-  1. Run the raw ingest against the specified dir
+  1. Run the raw ingest against the specified dir  
     1.  QS GUI allows user to run a flow. Recall the ingest config allows an internal mlcp component to drive the ingest.
-  1.Run the Conformance flow (again via button in QS)
+  1. Run the Conformance flow (again via button in QS)
 
 6. View/test the REST services (QS and/or REST testing tool)
-  1.[Note that deployment step 2)c)iii) set up the REST API, so conformed data is now available
+  1. [Note that deployment step 2)c)iii) set up the REST API, so conformed data is now available
 
 7. Create a REST Extension
   1. This will wrap the existing REST Extension capability of the REST API. 
@@ -58,17 +58,17 @@ This sequence of steps is fairly generic, but chooses one particular order of op
     1. For DHIB purposes, we consider an options node to be a plugin. Dropping it into the “search-options” directory will cause it to be deployed, and that search grammar to be immediately exposed on the /v1/search REST API.
     2. See https://docs.marklogic.com/guide/rest-dev/search#id_93884 
 
-9.Create a custom snippet Plugin
+9. Create a custom snippet Plugin
   1. This will wrap the existing snippet configuration capability of the REST API. https://docs.marklogic.com/guide/rest-dev/search#id_10158 . We consider a chunk of snippeting code to be a Plugin.
 
 10. Create a custom results transform
   1. This will wrap the existing result transform capability of the REST API. https://docs.marklogic.com/guide/rest-dev/search#id_94556 . We consider a chunk of transform code to create snippets to be a Plugin.
 
-11.Test 
+11. Test 
   1. Test the /v1/search REST API with new search syntax and faceted results (via the Options node specifying constraints)
   2. Test the snippeting transform at /v1/search
   3. Test the “transform on read” egress document transform via /v1/documents?...&transform=<trsnform-name>
-    1.See  https://docs.marklogic.com/guide/rest-dev/transforms#id_31705 
+    1. See  https://docs.marklogic.com/guide/rest-dev/transforms#id_31705 
   4. Test the custom REST Extension
 
 
