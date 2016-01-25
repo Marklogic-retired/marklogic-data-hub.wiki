@@ -9,7 +9,7 @@ This use case illustrates that the “Supersimple” approach is actually quite 
 This sequence of steps is fairly generic, but chooses one particular order of operations through the system, without any customized flows, multiple plugins of a single type (e.g. 2 RDF extracts), Java plugins, scripted deployment, integration into a custom Java app, or other features outside the Supersimple approach. Despite its breadth, this use case fits the “Supersimple” paradigm where code and configuration is dropped into the right place and “just works.”
 
 1.Download + Install
-  1. Download MarkLogic + DataHub in a Box
+  1. Download MarkLogic + DataHub in a Box (equivalently QuickStart)
   2. Install MarkLogic via the Wizard. Configure the admin user, and get a dev key
   3. Unzip/DHIB
   4. Run the dhib-setup script 
