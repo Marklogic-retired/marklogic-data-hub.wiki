@@ -35,23 +35,23 @@ This sequence of steps is fairly generic, but chooses one particular order of op
     1. Deploy code during development to enable testing
     1. Test the transform via an automatically-created Test GUI on QS console
       1. [existence of a transform auto configures a testing REST endpoint. User browses to sample Staged data and uses it to test the transform]
-  2. Staging (Raw inputs  ingested Staging DB)
+  1. Staging (Raw inputs  ingested Staging DB)
       1. Set up configuration to drive ingest 
         1. mostly mlcp properties. Mlcp ingest transform will be hardcoded to the plugin controller. Main parameters will be data location, data type (.zip, .csv, etc.)
-  3. Deploy both User Flows for Ingest and Conformance (QS GUI shows all flows, allows deploy of each or all)
+  1.Deploy both User Flows for Ingest and Conformance (QS GUI shows all flows, allows deploy of each or all)
 
 5. Flow execution and Testing
-  1.Run the raw ingest against the specified dir
-    1.QS GUI allows user to run a flow. Recall the ingest config allows an internal mlcp component to drive the ingest.
-  2.Run the Conformance flow (again via button in QS)
+  1. Run the raw ingest against the specified dir
+    1.  QS GUI allows user to run a flow. Recall the ingest config allows an internal mlcp component to drive the ingest.
+  1.Run the Conformance flow (again via button in QS)
 
-6.View/test the REST services (QS and/or REST testing tool)
+6. View/test the REST services (QS and/or REST testing tool)
   1.[Note that deployment step 2)c)iii) set up the REST API, so conformed data is now available
 
-7.Create a REST Extension
+7. Create a REST Extension
   1. This will wrap the existing REST Extension capability of the REST API. 
     1. For DHIB purposes, we consider a typical MarkLogic REST Extension .xqy or .js file to be a Plugin. As such, dropping a conformant REST extension into the “rest-extensions” directory will cause it to be deployed as part of a Flow.
-    2. See https://docs.marklogic.com/guide/rest-dev/extensions#id_41710 (.xqy), https://docs.marklogic.com/guide/rest-dev/extensions#id_21018 (.sjs) and 
+    1. See https://docs.marklogic.com/guide/rest-dev/extensions#id_41710 (.xqy), https://docs.marklogic.com/guide/rest-dev/extensions#id_21018 (.sjs) and 
 
 8. Create a Search Options node (xml or JSON)
   1. This will wrap the existing persistent Search Options capability of the REST API. 
