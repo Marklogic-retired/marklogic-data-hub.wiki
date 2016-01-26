@@ -11,7 +11,7 @@ This sequence of steps is fairly generic, but chooses one particular order of op
 1. Download + Install
   1. Download MarkLogic + DataHub in a Box (equivalently QuickStart)
   1. Install MarkLogic via the Wizard. Configure the admin user
-  1. Run the dhib-setup script 
+  1. Run quickstart out of the QuickStart.jar 
     1. Spring Boot sets up and starts a Tomcat instance 
 
 2. Initial deployment 
