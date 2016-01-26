@@ -49,7 +49,7 @@ This sequence of steps is fairly generic, but chooses one particular order of op
 
 6. View/test the REST services (QS and/or REST testing tool)
   1. [Note that deployment step 2)c)iii) set up the REST API, so conformed data is now available
-  1. Test via both standard REST tools (external) and pages to list and click on the REST endpoints, specifying parameters. GUI-based alternative to curl/wget/POSTman. [may be too much scope since POSTMan etc. works - then again, having Tomcat running may make this much easier for us]
+  1. Test via both standard REST tools (external) and pages to list and click on the REST endpoints, specifying parameters. We are only interested in simple GET calls (this is read only, so no PUT/POST/DELETE).
 
 7. Create a REST Extension
   1. This will wrap the existing REST Extension capability of the REST API. 
