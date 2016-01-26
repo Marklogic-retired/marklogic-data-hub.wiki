@@ -30,7 +30,7 @@ This sequence of steps is fairly generic, but chooses one particular order of op
 
 4. Data Hub Development
   1. Conformance (Staged data -> Production data)
-    1. Drop in a conform transform to the Staging -> Prod domain
+    1. Drop in a conform transform to the conformation-transform directory in the desired domain
       1. Initially support .xqy transforms. Later .js, .xslt or .template files)
     1. Deploy plugins (often code) during development to enable testing, by hitting the right button on QuickStart
     1. Test the transform via an automatically-created Test GUI on QS console
