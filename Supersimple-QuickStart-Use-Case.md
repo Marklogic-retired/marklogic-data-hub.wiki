@@ -25,7 +25,7 @@ This sequence of steps is fairly generic, but chooses one particular order of op
 3. Generate Data Hub Scaffolding
   1.	User Specifies “User Plugin” Area on the server file-system
   2. Click a button on QS to create a new Data Domain (e.g. “Customers” or “Shipments”)
-    1.	This will deploy scaffolding (a set of empty plugin directories) in the User Plugin area. User must specify if the flow is Raw data to Staging, or Staged data to Prod. It should be possible to have many Raw flows in particular within one domain since there may be many raw data sets being integrated per domain.
+    1.	This will deploy scaffolding (a set of empty plugin directories) in the User Plugin area. User must specify if the flow is Raw data to Staging (an Ingest Flow), or Staged data to Prod (a Conformation Flow). It should be possible to have many Raw flows in particular within one domain since there may be many raw data sets being integrated per domain.
       
 
 4. Data Hub Development
