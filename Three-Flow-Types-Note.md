@@ -9,27 +9,16 @@ We would like to have three flow options of increasing complexity:
 
 ### Supersimple
 Supersimple would use a feature where the very presence of a plugin in a directory would imply a flow. Directory structure would be something link (names TBD):
+  See the dir tree here: [Dir Tree](https://github.com/marklogic/data-hub-in-a-box/wiki/Plugin-Directory-Structure)
 
-    - EmployeeFlow
-      -- s1-collector
-      -- s2-content-transforms
-      -- s3-rdf-extracts       // maybe we should refer to "triples" and not imply actual RDF format?
-      -- s4-header-extracts
-      -- s5-validations
-      -- s6-secureAndPersist
-      -- s7-egress
-        -- document-transforms
-        -- search-options
-        -- REST-extensions
+With super-simple, developer-users can put at most 1 plugin in each directory. The plugins will be run in the order specified. There is no need for an explicit flow. 
 
-With super-simple, developer-users can put at most 1 plugin in each directory. The plugins will be run in the order specified (s1, s2, s3…s6). There is no need for an explicit flow. 
-
-The s7-egress configuration items will not be run by the flow, but will be the final step as data is extracted from the system. Order does not matter for those, and there can be multiple plugins per directory.
+The egress configuration items will not be run by the flow, but will be the final step as data is extracted from the system. Order does not matter for those, and there can be multiple plugins per directory.
 
 This is our ideal. If we can get 80% of the configuration to be supportable as supersimple (“drop and go”) we have a great tool.
 
 ### Custom
-Here one would add an optional "custom-flow" directory with a single flow specification that overrides the simple s1,s2,s3,s4,s5,s6 flow. 
+Here one would add an optional "custom-flow" directory with a single flow specification that overrides the simple flow. 
 
 Example: You could conceivably run RDF extraction first to get triples from the Staged data, then use that RDF to assist with the content-transform, then persist the content, then do a query to derive some precomputed aggregates and build a header using those aggregates, do another RDF extract, then persist it again.
  
