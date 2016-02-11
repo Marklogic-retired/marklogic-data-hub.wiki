@@ -3,9 +3,9 @@
 Paxton and I had some discussions about planning and also design. Here are some key ideas :
 ## Flow types
 We would like to have three flow options of increasing complexity:
-* Supersimple
-* Custom
-* Off the rails
+* [Supersimple](#supersimple)
+* [Custom](#custom)
+* [Off the rails](#off-the-rails)
 
 ### Supersimple
 Supersimple would use a feature where the very presence of a plugin in a directory would imply a flow. Directory structure would be something link (names TBD):
