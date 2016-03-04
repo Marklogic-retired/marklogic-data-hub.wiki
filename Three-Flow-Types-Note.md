@@ -22,18 +22,31 @@ Here one would add an optional "custom-flow" directory with a single flow specif
 
 Example: You could conceivably run RDF extraction first to get triples from the Staged data, then use that RDF to assist with the content-transform, then persist the content, then do a query to derive some precomputed aggregates and build a header using those aggregates, do another RDF extract, then persist it again.
  
-    - EmployeeFlow
-      -- custom-flow
-      -- s1-collector
-      -- s2-content-transforms
-      -- s3-rdf-extracts       // maybe we should refer to "triples" and not imply actual RDF format?
-      -- s4-header-extracts
-      -- s5-validations
-      -- s6-secureAndPersist
-      -- s7-egress
-        -- document-transforms
-        -- search-options
-        -- REST-extensions
+```
+|-- Entities
+    |-- Employee #this is an entity. All directories at this level are entities
+        |-- input #holds input flows
+            |-- employee-in 
+                |-- content
+                |-- headers
+                |-- triples
+                |-- validations
+                |-- writer
+        |-- conform  #holds conformance flows
+            |-- employee-canonicalize 
+                |-- flow.xml
+                |-- collector
+                |-- content
+                |-- headers
+                |-- triples
+                |-- validations
+                |-- writer   #handles security and persistence
+        |-- search-options     # directory full of options nodes for <employee> docs
+        |-- egress-transforms  
+        |-- rest-extensions    
+        |-- schemas
+        |-- indexes            
+```
 
 ### Off the rails
 One could override everything, including the envelope construction itself. Standard plugins may not work properly, as the default envelope structure is different.
