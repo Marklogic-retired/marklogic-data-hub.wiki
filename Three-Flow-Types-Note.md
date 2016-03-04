@@ -32,6 +32,13 @@ Example: You could conceivably run RDF extraction first to get triples from the 
                 |-- triples
                 |-- validations
                 |-- writer
+            |-- entity-info
+                |-- schemas
+                |-- indexes            # to populate range indexes, fields etc. May help drive a join library
+            |-- REST
+                |-- search-options     # how to use search:search on the various raw/staged records
+                |-- egress-transforms  # in rare? case when you need to serve raw data via REST
+                |-- rest-extensions    # likely also rare
         |-- conform  #holds conformance flows
             |-- employee-canonicalize 
                 |-- flow.xml
@@ -41,11 +48,14 @@ Example: You could conceivably run RDF extraction first to get triples from the 
                 |-- triples
                 |-- validations
                 |-- writer   #handles security and persistence
-        |-- search-options     # directory full of options nodes for <employee> docs
-        |-- egress-transforms  
-        |-- rest-extensions    
-        |-- schemas
-        |-- indexes            
+            |-- entity-info
+                |-- schemas            # target schema for conformed data
+                |-- indexes            # to populate range indexes, fields etc. May help drive a join library
+            |-- REST
+                |-- search-options     # typical, named <options> nodes describing how to search and facet
+                |-- egress-transforms  # for use with /v1/document REST API (unclear how to hide/expose the envelope here) 
+                |-- rest-extensions    # .xqy or .sjs per the docs for extensions. Mostly egress. Perhaps raw insert also.
+          
 ```
 
 ### Off the rails
