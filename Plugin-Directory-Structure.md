@@ -11,6 +11,13 @@ Refer also to this same plugin directory structure as described in [[Three Flow 
                 |-- validations
                 |-- writer
             |-- inputflow2 
+            |-- entity-info
+                |-- schemas
+                |-- indexes            # to populate range indexes, fields etc. May help drive a join library
+            |-- REST
+                |-- search-options     # helps use search:search in conformance flows
+                |-- egress-transforms  # likely rare for ingested raw data
+                |-- rest-extensions    # likely rare for ingested raw data
         |-- conform  #holds conformance flows
             |-- conformflow1  #conformflow1 is a conformance flow. all dirs at this level are flows
                 |-- custom-flow
@@ -21,17 +28,18 @@ Refer also to this same plugin directory structure as described in [[Three Flow 
                 |-- validations
                 |-- writer   #handles security and persistence
             |-- conformflow2   # another conform flow to create this kind of entity
-                |-- ...
-        |-- search-options     # typical, named <options> nodes describing how to search and facet
-        |-- egress-transforms  # for use with /v1/document REST API (unclear how to hide/expose the envelope here) 
-        |-- rest-extensions    # .xqy or .sjs per the docs for extensions. Mostly egress. Perhaps raw insert also.
-        |-- schemas
-        |-- indexes            # to populate range indexes, fields etc. May help drive a join library
+            |-- entity-info
+                |-- schemas
+                |-- indexes            # to populate range indexes, fields etc. May help drive a join library
+            |-- REST
+                |-- search-options     # typical, named <options> nodes describing how to search and facet
+                |-- egress-transforms  # for use with /v1/document REST API (unclear how to hide/expose the envelope here) 
+                |-- rest-extensions    # .xqy or .sjs per the docs for extensions. Mostly egress. Perhaps raw insert also.
 
 ```
 
 
-The idea is that there will be one such directory structure per Entity Type which can contain all the input and conformance Flows needed to create these entities. Also, information about what the Entity looks like (schemas) how to index them, how to query them (egress REST services).
+The idea is that there will be one such directory structure per Entity Type which can contain all the input and conformance Flows needed to create these entities. Also, information about what the conformed Entity looks like (schemas) how to index them, how to query them (egress REST services). The raw data is not a first class entity, but there can still be "entity" definitions describing the raw (staged) data and how to join, index and query it.
 
 Ideally, we can read the indexes data and store some info in ML as a document that we can read to drive a run-time join library like 
 ```
