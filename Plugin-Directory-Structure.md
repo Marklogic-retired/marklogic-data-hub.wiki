@@ -10,21 +10,17 @@ Refer also to this same plugin directory structure as described in [[Three Flow 
                 |-- triples
                 |-- validations
                 |-- writer
-
+            |-- inputflow2 
         |-- conform  #holds conformance flows
-            |-- flow1 #flow1 is a conformance flow. all dirs at this level are flows
+            |-- conformflow1  #conformflow1 is a conformance flow. all dirs at this level are flows
                 |-- custom-flow
                 |-- collector
                 |-- content
                 |-- headers
                 |-- triples
                 |-- validations
-                |-- writer  #handles security and persistence
-                |-- egress  #tbd
-                    |-- document-transforms
-                    |-- search-options
-                    |-- REST-extensions
-            |-- flow2   # another conform flow to create this kind of entity
+                |-- writer   #handles security and persistence
+            |-- conformflow2   # another conform flow to create this kind of entity
                 |-- ...
         |-- search-options     # typical, named <options> nodes describing how to search and facet
         |-- egress-transforms  # for use with /v1/document REST API (unclear how to hide/expose the envelope here) 
