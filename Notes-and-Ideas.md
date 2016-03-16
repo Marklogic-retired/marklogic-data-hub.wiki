@@ -6,4 +6,4 @@ _Proto-RFEs, not ready for an issue or addition to the backlog_
 
 * standardize and install prefixes. hub: to start, and user-defined. We never do this in consulting, but seems to promote standard namespace use.
 * having the hub: prefix for an "envelope" namespace is confusing. Is everything related to the hub really an envelope?
-* generate xpath/.js code in each plugin to access the standard elements. Maybe better as samples/docs. E.g.  $headers := $content/hub:headers
+* generate xpath/.js code in each plugin to access the standard elements. Maybe better as samples/docs. E.g.  _let $headers := $content/hub:headers_
