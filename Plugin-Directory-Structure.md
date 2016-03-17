@@ -15,9 +15,10 @@ Refer also to this same plugin directory structure as described in [[Three Flow 
                 |-- schemas
                 |-- indexes            # to populate range indexes, fields etc. May help drive a join library
             |-- REST
-                |-- search-options     # helps use search:search in conformance flows
-                |-- egress-transforms  # likely rare for ingested raw data
-                |-- rest-extensions    # likely rare for ingested raw data
+                |-- options     # helps use search:search in conformance flows
+                |-- transforms  # likely rare for ingested raw data
+                |-- services    # REST extensions likely rare for ingested raw data
+                |-- ext         # any old xqy or sjs
         |-- conform  #holds conformance flows
             |-- conformflow1  #conformflow1 is a conformance flow. all dirs at this level are flows
                 |-- custom-flow
@@ -32,9 +33,10 @@ Refer also to this same plugin directory structure as described in [[Three Flow 
                 |-- schemas
                 |-- indexes            # to populate range indexes, fields etc. May help drive a join library
             |-- REST
-                |-- search-options     # typical, named <options> nodes describing how to search and facet
-                |-- egress-transforms  # for use with /v1/document REST API (unclear how to hide/expose the envelope here) 
-                |-- rest-extensions    # .xqy or .sjs per the docs for extensions. Mostly egress. Perhaps raw insert also.
+                |-- options     # typical, named <options> nodes describing how to search and facet
+                |-- transforms  # for use with /v1/document REST API (unclear how to hide/expose the envelope here) 
+                |-- services    # .xqy or .sjs per the docs for extensions. Mostly egress. Perhaps raw insert also.
+                |-- ext         # any old xqy or sjs
 
 ```
 
