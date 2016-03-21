@@ -16,6 +16,7 @@ A content plugin can be written in Javascript or XQuery.
  * @return - your content
  */
 function createContent(id, content, headers, triples, options) {
+  // this example retrieves the staging document and returns the original content
   return cts.doc(id).xpath('/*:envelope/*:content/node()');
 }
 
@@ -52,6 +53,7 @@ declare function plugin:create-content(
   $triples as sem:triple*,
   $options as map:map) as node()?
 {
+  (: this example retrieves the staging document and returns the original content :)
   fn:doc($id)/envelope:envelope/envelope:content/node()
 };
 ```
