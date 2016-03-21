@@ -1,4 +1,4 @@
-## what is it?
+## What is it?
 [[https://raw.githubusercontent.com/marklogic/marklogic-data-hub/design/images/what-is-marklogic-data-hub.png]]
 
 ## How does it work?
