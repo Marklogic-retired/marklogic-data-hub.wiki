@@ -3,7 +3,11 @@
 
 ## How does it work?
 ### Ingest
-First thing is first. Load all of your data into MarkLogic... every last bit. Upon ingest, data is stored in a staging area.
+First thing is first. Load all of your data into MarkLogic... every last bit. Upon ingest, data is stored in a staging area. Data can be loaded via:
+
+- [MarkLogic Content Pump](https://docs.marklogic.com/guide/mlcp) - a Java command-line utility for ingesting content into MarkLogic.
+- [MarkLogic Java Client API](https://github.com/marklogic/java-client-api) - A Java API for interacting with MarkLogic
+- [REST APIs](https://docs.marklogic.com/guide/rest-dev/documents#id_11953) - MarkLogic exposes RESTful APIs for loading content
 
 ### Canonicalize
 Now that the data is loaded into the Staging area you will want to canonicalize it. This can be as simple as keeping the data as-is or as involved as you want to make it. Some common actions that can be performed as part of the canonicalization step are:
