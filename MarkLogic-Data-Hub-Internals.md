@@ -47,7 +47,7 @@ With the envelope you can normalize the fields into a preferred format:
 /canonical-1.json
 {
   "headers": [
-    { "gender": "female" }
+    { "normalizedGender": "female" }
   ],
   "triples": [],
   "content": {
@@ -58,7 +58,7 @@ With the envelope you can normalize the fields into a preferred format:
 /canonical-1.json
 {
   "headers": [
-    { "gender": "female" }
+    { "normalizedGender": "female" }
   ],
   "triples": [],
   "content": {
