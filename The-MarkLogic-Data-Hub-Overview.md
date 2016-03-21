@@ -16,6 +16,7 @@ Now that the data is loaded into the Staging area you will want to canonicalize 
 - Enrich data with additional information
 - Extract important data into indexes for faster searching
 - Leverage semantic triples to enrich your data
+- Denormalizing multiple data sources into one document
 
 ### Serve
 Storing your data in the Data Hub is great, but you need to access it. Your data is made available to downstream sources via HTTP and REST.
