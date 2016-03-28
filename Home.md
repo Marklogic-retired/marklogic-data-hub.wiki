@@ -8,5 +8,5 @@ Welcome to the data-hub-in-a-box wiki!
 
 [[Notes and Ideas]] - notes that are smaller or provisional - not an issue or design item yet
 
-[[Quick Start REST API]] - documentation of all REST endpoint for the data hub
+[[QuickStart REST API]] - documentation of all REST endpoint for the data hub
 
