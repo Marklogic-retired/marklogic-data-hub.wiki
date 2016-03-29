@@ -64,7 +64,7 @@
   "conformFlowName": "sampleConform1",
   "pluginType": "Javascript",
   "dataFormat": "JSON"
-},
+}
 ```
 
 #### Responses
@@ -93,13 +93,15 @@
 
 ### GET /entities/{entity-name}/ingest_flow
 
-#### description
+#### Description
 - get all ingest flow details for the entity
 
-#### params
-- entity-name
+#### Parameters
+- entity-name:
 
-#### response
+#### Responses
+
+##### 200 - OK
 
 ```
 {
@@ -119,18 +121,22 @@
 }
 ```
 
+##### 404 - Error
+
 ***
 
 ### GET /entities/{entity-name}/ingest_flow/{ingest-flow-name}
 
-#### description
+#### Description
 - get flow details for the ingest flow of the entity
 
-#### params
+#### Parameters
 - entity-name:
 - ingest-flow-name:
 
-#### response
+#### Responses
+
+##### 200 - OK
 
 ```
 {
@@ -140,14 +146,17 @@
 }
 ```
 
+##### 404 - Error
+
 ***
 
 ### PUT /entities/{entity-name}/ingest_flow
 
-#### description
+#### Description
 - create/update ingest flow
 
-#### params
+#### Parameters
+
 ```
 {
   "entityName": "entityNameSample1",
@@ -156,11 +165,11 @@
   "dataFormat": "XML"
 }
 ```
-#### response
+#### Responses
 
-```
-Ok
-```
+##### 200 - OK
+
+##### 404 - Error
 
 ***
 
@@ -169,27 +178,29 @@ Ok
 #### description
 - delete ingest flow
 
-#### params
+#### Parameters
 - entity-name:
 - ingest-flow-name:
 
-#### response
+#### Responses
 
-```
-Ok
-```
+##### 200 - OK
+
+##### 404 - Error
 
 ***
 
 ### GET /entities/{entity-name}/conformance_flow
 
-#### description
+#### Description
 - get all conformance flow details for the entity
 
-#### params
-- entity-name
+#### Parameters
+- entity-name:
 
-#### response
+#### Responses
+
+##### 200 - OK
 
 ```
 {
@@ -209,18 +220,22 @@ Ok
 }
 ```
 
+##### 404 - Error
+
 ***
 
 ### GET /entities/{entity-name}/conformance_flow/{conformance-flow-name}
 
-#### description
+#### Description
 - get details on the conformance flow of the entity
 
-#### params
+#### Parameters
 - entity-name:
 - conformance-flow-name:
 
-#### response
+#### Responses
+
+##### 200 - OK
 
 ```
 {
@@ -229,5 +244,7 @@ Ok
   "treeData": {}
 }
 ```
+
+##### 404 - Error
 
 ***
