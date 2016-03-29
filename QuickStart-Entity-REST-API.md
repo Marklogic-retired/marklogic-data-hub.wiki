@@ -199,6 +199,15 @@
 - entity-name:
 - ingest-flow-name:
 
+```json
+{
+  "path": "./input",
+  "collections": "employees,data",
+  "dataFormat": "RDF",
+  "compressed": "false"
+}
+```
+
 #### Responses
 
 ##### 200 - OK
