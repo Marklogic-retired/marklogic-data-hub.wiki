@@ -22,6 +22,8 @@
 
 ##### 404 - Error
 
+***
+
 ### GET /entities/{entity-name}
 
 #### Description
