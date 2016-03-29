@@ -40,17 +40,18 @@
   "isSynched": "false",
   "inputFlows": [{},...],
   "conformFlows": [{},...],
-},
+}
 ```
 
 ##### 404 - Error
 
 ### PUT /entities/
 
-#### description
+#### Description
 - create/update properties of the entity
 
-#### params
+#### Parameters
+
 ```json
 {
   "entityName": "example-entity-1",
@@ -62,25 +63,25 @@
 },
 ```
 
-#### response
+#### Responses
 
-```
-Ok
-```
+##### 200 - OK
+
+##### 404 - Error
 
 ### DELETE /entities/{entity-name}
 
-#### description
+#### Description
 - delete entity entity
 
-#### params
+#### Parameters
 - entity-name:
 
-#### response
+#### Responses
 
-```
-Ok
-```
+##### 200 - OK
+
+##### 404 - Error
 
 ### GET /entities/{entity-name}/ingest_flow
 
