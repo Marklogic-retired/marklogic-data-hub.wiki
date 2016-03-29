@@ -2,7 +2,7 @@
 
 #### Description
 - if relativePath is null or empty, return all root folders/path of the server.
-- it relativePath is not null or empty, return all folders under that.
+- if relativePath is not null or empty, return all folders under that.
 
 #### Parameters
 - relativePath
