@@ -282,7 +282,7 @@
 
 ***
 
-### POST /entities/{entity-name}/conformance_flow/{conformance-flow-name}/run
+### PUT /entities/{entity-name}/conformance_flow/{conformance-flow-name}/run
 
 #### Description
 - execute conformance flow of the entity
