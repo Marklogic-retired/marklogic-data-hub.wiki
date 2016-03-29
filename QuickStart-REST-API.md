@@ -190,6 +190,30 @@
 
 ***
 
+### POST /entities/{entity-name}/ingest_flow/{ingest-flow-name}/loadData
+
+#### description
+- load data using the ingest flow of the entity
+
+#### Parameters
+- entity-name:
+- ingest-flow-name:
+
+#### Responses
+
+##### 200 - OK
+
+```json
+{
+  "status": "success",
+  "message": "Data loading successful."
+}
+```
+
+##### 404 - Error
+
+***
+
 ### GET /entities/{entity-name}/conformance_flow
 
 #### Description
@@ -242,6 +266,30 @@
   "conformanceFlowName": "conformanceFlowNameSample1",
   "synched": "true",
   "treeData": {}
+}
+```
+
+##### 404 - Error
+
+***
+
+### POST /entities/{entity-name}/conformance_flow/{conformance-flow-name}/run
+
+#### Description
+- execute conformance flow of the entity
+
+#### Parameters
+- entity-name:
+- conformance-flow-name:
+
+#### Responses
+
+##### 200 - OK
+
+```
+{
+  "status": "success",
+  "message": "Flow run successfully."
 }
 ```
 
