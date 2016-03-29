@@ -103,3 +103,31 @@ Ok
   ]
 }
 ```
+
+### GET /entities/{entity-name}/conformance_flow
+
+#### description
+- get all conformance flow details for the entity
+
+#### params
+- entity-name
+
+#### response
+
+```
+{
+  "conformanceFlows" : [
+    {
+      "conformanceFlowName": "conformanceFlowNameSample1",
+      "synched": "true",
+      "treeData": {}
+    },
+    {
+      "conformanceFlowName": "conformanceFlowNameSample2",
+      "synched": "true",
+      "treeData": {}
+    },
+    ...
+  ]
+}
+```
