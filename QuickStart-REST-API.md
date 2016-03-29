@@ -8,7 +8,12 @@
 
 #### response
 
-Entity List
+##### Response Status Code 
+
+200 - OK
+
+##### Response
+
 ```json
 {
   "entities": [
