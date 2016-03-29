@@ -1,5 +1,8 @@
 ### GET /entities
 
+#### description
+- list all names of entities
+
 #### params
 - none
 
@@ -18,6 +21,9 @@ Entity List
 
 ### GET /entities/{entity-name}
 
+#### description
+- get all properties of the entity
+
 #### params
 - none
 
@@ -34,6 +40,9 @@ Entity List
 ```
 
 ### PUT /entities/
+
+#### description
+- create/update properties of the entity
 
 #### params
 ```json
