@@ -9,8 +9,8 @@ Entity List
 ```json
 {
   "entities": [
-     {"name": "example-entities-1"},
-     {"name": "example-entities-2"},
+     {"entityName": "example-entity-1"},
+     {"entityName": "example-entity-2"},
      ...
   ]
 }
@@ -26,7 +26,9 @@ Entity List
 Entity List
 ```json
 {
-  "name": "example-entities-1",
-  "xxxx": "yyyyy"
+  "entityName": "example-entity-1",
+  "isSynched": "false",
+  "inputFlows": [{},...],
+  "conformFlows": [{},...],
 },
 ```
