@@ -63,7 +63,7 @@
 ### PUT /admin/deploy
 
 #### Description
-- deploy all to server
+- install/create all ML components (forests, databases, http servers, etc), if not yet installed, then deploy all modules that aren't deployed yet.
 
 #### Parameters
 - none
@@ -76,10 +76,42 @@
 
 ***
 
-### PUT /admin/uninstall
+### DELETE /admin/undeploy
 
 #### Description
-- uninstall all ML components (REST server etc)
+- call uninstall and reset any file based configuration etc
+
+#### Parameters
+- none
+
+#### Responses
+
+##### 200 - OK
+
+##### 404 - Error
+
+***
+
+### PUT /admin/install
+
+#### Description
+- install all ML components (forests, databases, http servers, etc)
+
+#### Parameters
+- none
+
+#### Responses
+
+##### 200 - OK
+
+##### 404 - Error
+
+***
+
+### DELETE /admin/uninstall
+
+#### Description
+- uninstall or delete all ML components (forests, databases, http servers, etc)
 
 #### Parameters
 - none
