@@ -12,3 +12,5 @@ Welcome to the data-hub-in-a-box wiki!
 
 [[QuickStart Admin REST API]] - documentation of administration API of data hub
 
+[[QuickStart Utilities REST API]] - documentation of utilities API of data hub
+
