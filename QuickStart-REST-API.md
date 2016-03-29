@@ -104,6 +104,25 @@ Ok
 }
 ```
 
+### GET /entities/{entity-name}/ingest_flow/{ingest-flow-name}
+
+#### description
+- get flow details for the ingest flow of the entity
+
+#### params
+- entity-name:
+- ingest-flow-name:
+
+#### response
+
+```
+{
+  "ingestFlowName": "ingestFlowNameSample1",
+  "synched": "true",
+  "treeData": {}
+}
+```
+
 ### GET /entities/{entity-name}/conformance_flow
 
 #### description
