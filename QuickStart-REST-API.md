@@ -61,3 +61,18 @@ Entity List
 ```
 Ok
 ```
+
+
+### DELETE /entities/{entity-name}
+
+#### description
+- delete entity entity
+
+#### params
+- none
+
+#### response
+
+```
+Ok
+```
