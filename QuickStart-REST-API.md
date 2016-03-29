@@ -32,3 +32,22 @@ Entity List
   "conformFlows": [{},...],
 },
 ```
+
+### PUT /entities/
+
+#### params
+```json
+{
+  "entityName": "example-entity-1",
+  "isSynched": "false",
+  "inputFlowName": "sampleIngestFlow1",
+  "conformFlowName": "sampleConform1",
+  "pluginType": "Javascript",
+  "dataFormat": "JSON"
+},
+```
+
+#### response
+
+Ok
+
