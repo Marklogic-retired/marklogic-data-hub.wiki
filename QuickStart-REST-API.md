@@ -6,13 +6,9 @@
 #### Parameters
 - none
 
-#### Response
+#### Responses
 
-##### Status Code 
-
-200 - OK
-
-##### Data
+##### 200 - OK 
 
 ```json
 {
@@ -23,6 +19,8 @@
   ]
 }
 ```
+
+##### 404 - Error
 
 ### GET /entities/{entity-name}
 
