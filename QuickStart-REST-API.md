@@ -123,6 +123,41 @@ Ok
 }
 ```
 
+### PUT /entities/{entity-name}/ingest_flow
+
+#### description
+- create/update ingest flow
+
+#### params
+```
+{
+  "entityName": "entityNameSample1",
+  "ingestFlowName": "ingestFlowNameSample1",
+  "pluginType": "XQuery",
+  "dataFormat": "XML"
+}
+```
+#### response
+
+```
+Ok
+```
+
+### DELETE /entities/{entity-name}/ingest_flow/{ingest-flow-name}
+
+#### description
+- delete ingest flow
+
+#### params
+- entity-name:
+- ingest-flow-name:
+
+#### response
+
+```
+Ok
+```
+
 ### GET /entities/{entity-name}/conformance_flow
 
 #### description
