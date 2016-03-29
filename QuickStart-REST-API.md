@@ -1,18 +1,18 @@
 ### GET /entities
 
-#### description
+#### Description
 - list all names of entities
 
-#### params
+#### Parameters
 - none
 
-#### response
+#### Response
 
-##### Response Status Code 
+##### Status Code 
 
 200 - OK
 
-##### Response
+##### Data
 
 ```json
 {
