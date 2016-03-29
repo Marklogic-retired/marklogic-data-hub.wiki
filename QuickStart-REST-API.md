@@ -15,3 +15,18 @@ Entity List
   ]
 }
 ```
+
+### GET /entities/{entity-name}
+
+#### params
+- none
+
+#### response
+
+Entity List
+```json
+{
+  "name": "example-entities-1",
+  "xxxx": "yyyyy"
+},
+```
