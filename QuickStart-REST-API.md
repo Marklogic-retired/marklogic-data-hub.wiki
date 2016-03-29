@@ -47,6 +47,8 @@
 
 ##### 404 - Error
 
+***
+
 ### PUT /entities/
 
 #### Description
@@ -71,6 +73,8 @@
 
 ##### 404 - Error
 
+***
+
 ### DELETE /entities/{entity-name}
 
 #### Description
@@ -84,6 +88,8 @@
 ##### 200 - OK
 
 ##### 404 - Error
+
+***
 
 ### GET /entities/{entity-name}/ingest_flow
 
@@ -113,6 +119,8 @@
 }
 ```
 
+***
+
 ### GET /entities/{entity-name}/ingest_flow/{ingest-flow-name}
 
 #### description
@@ -131,6 +139,8 @@
   "treeData": {}
 }
 ```
+
+***
 
 ### PUT /entities/{entity-name}/ingest_flow
 
@@ -152,6 +162,8 @@
 Ok
 ```
 
+***
+
 ### DELETE /entities/{entity-name}/ingest_flow/{ingest-flow-name}
 
 #### description
@@ -166,6 +178,8 @@ Ok
 ```
 Ok
 ```
+
+***
 
 ### GET /entities/{entity-name}/conformance_flow
 
@@ -195,6 +209,8 @@ Ok
 }
 ```
 
+***
+
 ### GET /entities/{entity-name}/conformance_flow/{conformance-flow-name}
 
 #### description
@@ -213,3 +229,5 @@ Ok
   "treeData": {}
 }
 ```
+
+***
