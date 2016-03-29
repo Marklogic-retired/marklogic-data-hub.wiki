@@ -62,7 +62,6 @@ Entity List
 Ok
 ```
 
-
 ### DELETE /entities/{entity-name}
 
 #### description
@@ -75,4 +74,32 @@ Ok
 
 ```
 Ok
+```
+
+### GET /entities/{entity-name}/ingest_flow
+
+#### description
+- get all ingest flow details for the entity
+
+#### params
+- none
+
+#### response
+
+```
+{
+  "ingestFlows" : [
+    {
+      "ingestFlowName": "ingestFlowNameSample1",
+      "synched": "true",
+      "treeData": {}
+    },
+    {
+      "ingestFlowName": "ingestFlowNameSample2",
+      "synched": "true",
+      "treeData": {}
+    },
+    ...
+  ]
+}
 ```
