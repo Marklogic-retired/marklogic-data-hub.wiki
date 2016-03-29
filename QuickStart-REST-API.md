@@ -5,7 +5,7 @@
 
 #### response
 
-LoginForm
+Entity List
 ```json
 {
   "entities": [
