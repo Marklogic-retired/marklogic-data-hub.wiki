@@ -296,3 +296,27 @@
 ##### 404 - Error
 
 ***
+
+### POST /entities/{entity-name}/conformance_flow/{conformance-flow-name}/test
+
+#### Description
+- test conformance flow of the entity
+
+#### Parameters
+- entity-name:
+- conformance-flow-name:
+
+#### Responses
+
+##### 200 - OK
+
+```
+{
+  "status": "success",
+  "message": "Flow test successful."
+}
+```
+
+##### 404 - Error
+
+***
