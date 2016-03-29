@@ -190,7 +190,7 @@
 
 ***
 
-### POST /entities/{entity-name}/ingest_flow/{ingest-flow-name}/loadData
+### POST /entities/{entity-name}/ingest_flow/{ingest-flow-name}/load_data
 
 #### description
 - load data using the ingest flow of the entity
