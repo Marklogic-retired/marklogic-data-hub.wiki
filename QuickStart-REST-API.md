@@ -1,4 +1,4 @@
-### [[GET /entities]]
+### GET /entities
 
 #### Description
 - list all names of entities
