@@ -25,7 +25,7 @@ Entity List
 - get all properties of the entity
 
 #### params
-- none
+- entity-name
 
 #### response
 
@@ -68,7 +68,7 @@ Ok
 - delete entity entity
 
 #### params
-- none
+- entity-name:
 
 #### response
 
@@ -82,7 +82,7 @@ Ok
 - get all ingest flow details for the entity
 
 #### params
-- none
+- entity-name
 
 #### response
 
