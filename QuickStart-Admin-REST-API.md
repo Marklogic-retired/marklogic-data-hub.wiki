@@ -59,3 +59,35 @@
 ##### 404 - Error
 
 ***
+
+### PUT /admin/deploy
+
+#### Description
+- deploy all to server
+
+#### Parameters
+- none
+
+#### Responses
+
+##### 200 - OK
+
+##### 404 - Error
+
+***
+
+### PUT /admin/uninstall
+
+#### Description
+- uninstall all ML components (REST server etc)
+
+#### Parameters
+- none
+
+#### Responses
+
+##### 200 - OK
+
+##### 404 - Error
+
+***
