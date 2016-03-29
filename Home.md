@@ -14,3 +14,5 @@ Welcome to the data-hub-in-a-box wiki!
 
 [[QuickStart Utilities REST API]] - documentation of utilities API of data hub
 
+[[QuickStart TaskManager REST API]] - documentation of task manager API of data hub
+
