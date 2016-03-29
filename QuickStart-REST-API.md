@@ -24,15 +24,16 @@
 
 ### GET /entities/{entity-name}
 
-#### description
+#### Description
 - get all properties of the entity
 
-#### params
-- entity-name
+#### Parameters
+- entity-name:
 
-#### response
+#### Responses
 
-Entity List
+##### 200 - OK
+
 ```json
 {
   "entityName": "example-entity-1",
@@ -41,6 +42,8 @@ Entity List
   "conformFlows": [{},...],
 },
 ```
+
+##### 404 - Error
 
 ### PUT /entities/
 
