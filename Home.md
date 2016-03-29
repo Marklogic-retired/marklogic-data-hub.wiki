@@ -8,7 +8,7 @@ Welcome to the data-hub-in-a-box wiki!
 
 [[Notes and Ideas]] - notes that are smaller or provisional - not an issue or design item yet
 
-[[QuickStart Entity REST API]] - documentation of REST endpoint for the entities of data hub
+[[QuickStart Entity REST API]] - documentation of entities API of data hub
 
-[[QuickStart Admin REST API]] - documentation of REST endpoint for administration of of data hub
+[[QuickStart Admin REST API]] - documentation of administration API of data hub
 
