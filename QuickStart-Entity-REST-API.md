@@ -214,8 +214,7 @@
 
 ```json
 {
-  "status": "success",
-  "message": "Data loading successful."
+  "taskId": "122323"
 }
 ```
 
@@ -297,8 +296,7 @@
 
 ```
 {
-  "status": "success",
-  "message": "Flow run successfully."
+  "taskId": "122323"
 }
 ```
 
