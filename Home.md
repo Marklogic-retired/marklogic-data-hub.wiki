@@ -14,7 +14,7 @@ Welcome to the data-hub-in-a-box wiki!
 
 [[QuickStart Utilities REST API]] - documentation of utilities API of data hub
 
-[[QuickStart TaskManager REST API]] - documentation of task manager API of data hub
+[[QuickStart TaskManager REST API]] - documentation of task manager API of data hub (proposed to be replaced by a consolidated FlowControl API)
 
-[[QuickStart Flow REST API]] - documentation of Flow API of data hub
+[[QuickStart FlowControl REST API]] - documentation of FlowControl API of data hub
 
