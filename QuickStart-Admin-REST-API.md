@@ -85,6 +85,15 @@
 }
 ```
 
+##### 404 - Not Found.
+
+```json
+{
+  "status": "Not installed."
+}
+```
+
+
 ##### 404 - Error
 
 ***
