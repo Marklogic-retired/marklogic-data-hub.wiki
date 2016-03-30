@@ -51,6 +51,44 @@
 
 ***
 
+### GET /admin/install/status
+
+#### Description
+- check if tool is installed
+
+#### Parameters
+- none
+
+#### Responses
+
+##### 200 - OK
+
+```json
+{
+  "status": "Yes."
+}
+```
+
+##### 409 - Conflict
+
+```json
+{
+  "status": "Version doesn't match the server."
+}
+```
+
+##### 409 - Conflict
+
+```json
+{
+  "status": "Installed on a different port."
+}
+```
+
+##### 404 - Error
+
+***
+
 ### PUT /admin/deploy
 
 #### Description
