@@ -1,42 +1,4 @@
-### POST /admin/login
-
-#### Description
-- login
-
-#### Parameters
-
-```json
-{
-  "userName": "admin",
-  "password": "password"
-}
-```
-
-#### Responses
-
-##### 200 - OK
-
-##### 404 - Error
-
-***
-
-### POST /admin/logout
-
-#### Description
-- logout
-
-#### Parameters
-- none
-
-#### Responses
-
-##### 200 - OK
-
-##### 404 - Error
-
-***
-
-### PUT /admin/configure
+### PUT /admin/configuration
 
 #### Description
 - save configuration
@@ -45,6 +7,8 @@
 
 ```json
 {
+  "userName": "admin",
+  "password": "password",
   "host": "localhost",
   "stagingRestPort": "8010",
   "finalRestPort": "8011",
@@ -55,6 +19,33 @@
 #### Responses
 
 ##### 200 - OK
+
+##### 404 - Error
+
+***
+
+### GET /admin/configuration
+
+#### Description
+- get configuration from file
+
+#### Parameters
+- none
+
+#### Responses
+
+##### 200 - OK
+
+```json
+{
+  "userName": "admin",
+  "password": "password",
+  "host": "localhost",
+  "stagingRestPort": "8010",
+  "finalRestPort": "8011",
+  "userPluginDirectory": "./plugins"
+}
+```
 
 ##### 404 - Error
 
