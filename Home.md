@@ -16,3 +16,5 @@ Welcome to the data-hub-in-a-box wiki!
 
 [[QuickStart TaskManager REST API]] - documentation of task manager API of data hub
 
+[[QuickStart Flow REST API]] - documentation of Flow API of data hub
+
