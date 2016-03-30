@@ -49,7 +49,7 @@
 
 ##### 200 - OK
 
-```
+```json
 {
   "taskId": "122323"
 }
@@ -77,7 +77,7 @@
 
 ##### 200 - OK
 
-```
+```json
 {
   "status": "success",
   "message": "Flow test successful."
