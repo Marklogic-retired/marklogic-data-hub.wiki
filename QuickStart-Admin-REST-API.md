@@ -10,11 +10,11 @@
   "userName": "admin",
   "password": "password",
   "host": "localhost",
-  "stagingRestPort": "8010",
-  "finalRestPort": "8011",
   "userPluginDirectory": "./plugins"
 }
 ```
+
+EDIT: I removed the ports from the above json because we will automagically choose open ports for you.
 
 #### Responses
 
