@@ -13,8 +13,8 @@
 ```json
 {
   "entities": [
-     {"entityName": "example-entity-1"},
-     {"entityName": "example-entity-2"},
+     "example-entity-1",
+     "example-entity-2",
      ...
   ]
 }
@@ -39,7 +39,7 @@
 ```json
 {
   "entityName": "example-entity-1",
-  "isSynched": "false",
+  "isSynched": false,
   "inputFlows": [{},...],
   "conformFlows": [{},...],
 }
@@ -60,11 +60,15 @@
 {
   "entityName": "example-entity-1",
   "isSynched": "false",
-  "inputFlowName": "sampleIngestFlow1",
-  "conformFlowName": "sampleConform1",
-  "pluginType": "Javascript",
   "dataFormat": "JSON"
 }
+```
+
+EDIT: I, @paxtonhare removed these from above. We are wanting to separate entity and flow creation.
+```json
+  "inputFlowName": "sampleIngestFlow1",
+  "conformFlowName": "sampleConform1",
+  "pluginType": "Javascript"
 ```
 
 #### Responses
