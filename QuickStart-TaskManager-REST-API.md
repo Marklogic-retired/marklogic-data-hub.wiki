@@ -1,5 +1,6 @@
-### GET /task/{task-id}/wait
+### GET /task/{task-id}
 
+_^ @paxtonhare removed the /wait from the uri_
 #### Description
 - check status of a task and let it continue if not yet done.
 
@@ -28,6 +29,8 @@
 ***
 
 ### GET /task/{task-id}/stop
+
+_^ This should probably be a POST -@paxtonhare_
 
 #### Description
 - check status of a task and stop it if not yet done.
