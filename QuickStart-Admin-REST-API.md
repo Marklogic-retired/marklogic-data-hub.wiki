@@ -1,7 +1,7 @@
 ### PUT /admin/configuration
 
 #### Description
-- save configuration
+- save configuration. The application will look for 2 free ports and assign those as either STAGING or FINAL port.
 
 #### Parameters
 
