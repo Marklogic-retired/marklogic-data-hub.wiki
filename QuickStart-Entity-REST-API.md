@@ -39,9 +39,7 @@
 ```json
 {
   "entityName": "example-entity-1",
-  "isSynched": false,
-  "inputFlows": [{},...],
-  "conformFlows": [{},...],
+  "isSynched": false
 }
 ```
 
@@ -58,17 +56,8 @@
 
 ```json
 {
-  "entityName": "example-entity-1",
-  "isSynched": "false",
-  "dataFormat": "JSON"
+  "entityName": "example-entity-1"
 }
-```
-
-EDIT: I, @paxtonhare removed these from above. We are wanting to separate entity and flow creation.
-```json
-  "inputFlowName": "sampleIngestFlow1",
-  "conformFlowName": "sampleConform1",
-  "pluginType": "Javascript"
 ```
 
 #### Responses
@@ -95,10 +84,10 @@ EDIT: I, @paxtonhare removed these from above. We are wanting to separate entity
 
 ***
 
-### GET /entities/{entity-name}/ingest_flow
+### GET /entities/{entity-name}/flow
 
 #### Description
-- get all ingest flow details for the entity
+- get all flow details for the entity
 
 #### Parameters
 - entity-name:
@@ -108,65 +97,95 @@ EDIT: I, @paxtonhare removed these from above. We are wanting to separate entity
 ##### 200 - OK
 
 ```
-{
-  "ingestFlows" : [
-    {
-      "ingestFlowName": "ingestFlowNameSample1",
-      "synched": "true",
-      "treeData": {}
-    },
-    {
-      "ingestFlowName": "ingestFlowNameSample2",
-      "synched": "true",
-      "treeData": {}
-    },
-    ...
-  ]
-}
+[
+  {
+    "flowName": "conformanceFlowNameSample1",
+    "flowType": "conformance",
+    "synched": "true"
+  },
+  {
+    "flowName": "conformanceFlowNameSample2",
+    "flowType": "input",
+    "synched": "true"
+  },
+  ...
+]
 ```
 
 ##### 404 - Error
 
 ***
 
-### GET /entities/{entity-name}/ingest_flow/{ingest-flow-name}
+### GET /entities/{entity-name}/flow/{flow-type}
 
 #### Description
-- get flow details for the ingest flow of the entity
+- get all flow details of {flow-type} for the entity
 
 #### Parameters
 - entity-name:
-- ingest-flow-name:
+- flow-type:
 
 #### Responses
 
 ##### 200 - OK
 
 ```
-{
-  "ingestFlowName": "ingestFlowNameSample1",
-  "synched": "true",
-  "treeData": {}
-}
+[
+  {
+    "flowName": "conformanceFlowNameSample1",
+    "flowType": "conformance",
+    "synched": "true"
+  }
+  ...
+]
 ```
 
 ##### 404 - Error
 
 ***
 
-### PUT /entities/{entity-name}/ingest_flow
+### GET /entities/{entity-name}/flow/{flow-type}/{flow-name}
 
 #### Description
-- create/update ingest flow
+- get details on the flow of the entity
 
 #### Parameters
+- entity-name:
+- flow-type:
+- flow-name:
+
+#### Responses
+
+##### 200 - OK
 
 ```
 {
-  "entityName": "entityNameSample1",
-  "ingestFlowName": "ingestFlowNameSample1",
-  "pluginType": "XQuery",
-  "dataFormat": "XML"
+  "flowName": "conformanceFlowNameSample1",
+  "flowType": "conformance",
+  "synched": "true"
+}
+```
+
+##### 404 - Error
+
+***
+
+### PUT /entities/{entity-name}/flow/{flow-type}
+
+#### Description
+- create/update flow
+
+#### Parameters
+- entity-name:
+- flow-type:
+- flow-name:
+
+### Request Body
+```
+{
+  "flowName": "flowNameSample1",
+  "pluginType": "xquery|javascript",
+  "dataFormat": "xml|json"
 }
 ```
 #### Responses
@@ -177,14 +196,15 @@ EDIT: I, @paxtonhare removed these from above. We are wanting to separate entity
 
 ***
 
-### DELETE /entities/{entity-name}/ingest_flow/{ingest-flow-name}
+### DELETE /entities/{entity-name}/flow/{flow-type}/{flow-name}
 
 #### description
-- delete ingest flow
+- delete flow
 
 #### Parameters
 - entity-name:
-- ingest-flow-name:
+- flow-type:
+- flow-name:
 
 #### Responses
 
@@ -194,105 +214,15 @@ EDIT: I, @paxtonhare removed these from above. We are wanting to separate entity
 
 ***
 
-### PUT /entities/{entity-name}/ingest_flow/{ingest-flow-name}/load_data
-
-#### description
-- load data using the ingest flow of the entity
-
-#### Parameters
-- entity-name:
-- ingest-flow-name:
-
-```json
-{
-  "path": "./input",
-  "collections": "employees,data",
-  "dataFormat": "RDF",
-  "compressed": "false"
-}
-```
-
-#### Responses
-
-##### 200 - OK
-
-```json
-{
-  "taskId": "10983"
-}
-```
-
-##### 404 - Error
-
-***
-
-### GET /entities/{entity-name}/conformance_flow
+### POSt /entities/{entity-name}/flow/{flow-type}{flow-name}/run
 
 #### Description
-- get all conformance flow details for the entity
+- execute flow of the entity
 
 #### Parameters
 - entity-name:
-
-#### Responses
-
-##### 200 - OK
-
-```
-{
-  "conformanceFlows" : [
-    {
-      "conformanceFlowName": "conformanceFlowNameSample1",
-      "synched": "true",
-      "treeData": {}
-    },
-    {
-      "conformanceFlowName": "conformanceFlowNameSample2",
-      "synched": "true",
-      "treeData": {}
-    },
-    ...
-  ]
-}
-```
-
-##### 404 - Error
-
-***
-
-### GET /entities/{entity-name}/conformance_flow/{conformance-flow-name}
-
-#### Description
-- get details on the conformance flow of the entity
-
-#### Parameters
-- entity-name:
-- conformance-flow-name:
-
-#### Responses
-
-##### 200 - OK
-
-```
-{
-  "conformanceFlowName": "conformanceFlowNameSample1",
-  "synched": "true",
-  "treeData": {}
-}
-```
-
-##### 404 - Error
-
-***
-
-### PUT /entities/{entity-name}/conformance_flow/{conformance-flow-name}/run
-
-#### Description
-- execute conformance flow of the entity
-
-#### Parameters
-- entity-name:
-- conformance-flow-name:
+- flow-type:
+- flow-name:
 
 #### Responses
 
@@ -308,14 +238,15 @@ EDIT: I, @paxtonhare removed these from above. We are wanting to separate entity
 
 ***
 
-### POST /entities/{entity-name}/conformance_flow/{conformance-flow-name}/test
+### POST /entities/{entity-name}/flow/{flow-type}/{flow-name}/test
 
 #### Description
-- test conformance flow of the entity
+- test a flow
 
 #### Parameters
 - entity-name:
-- conformance-flow-name:
+- flow-type:
+- flow-name:
 
 #### Responses
 
