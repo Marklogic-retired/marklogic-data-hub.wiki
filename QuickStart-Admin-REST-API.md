@@ -14,8 +14,6 @@
 }
 ```
 
-EDIT: I removed the ports from the above json because we will automagically choose open ports for you.
-
 #### Responses
 
 ##### 200 - OK
