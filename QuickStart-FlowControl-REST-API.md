@@ -31,7 +31,7 @@
 
 ***
 
-### PUT /control_flow/conformance_flow/run
+### POST /control_flow/conformance_flow/run
 
 #### Description
 - execute conformance flow of the entity
