@@ -11,13 +11,11 @@
 ##### 200 - OK 
 
 ```json
-{
-  "entities": [
-     "example-entity-1",
-     "example-entity-2",
-     ...
-  ]
-}
+[
+   "example-entity-1",
+   "example-entity-2",
+   ...
+]
 ```
 
 ##### 404 - Error
@@ -39,15 +37,15 @@
 ```json
 {
   "entityName": "example-entity-1",
-  "isSynched": false
+  "isSynched": true|false
 }
 ```
 
-##### 404 - Error
+##### 404 - No Such Entity
 
 ***
 
-### PUT /entities/
+### POST /entities/
 
 #### Description
 - create/update properties of the entity
@@ -62,9 +60,9 @@
 
 #### Responses
 
-##### 200 - OK
+##### 204 - NO CONTENT
 
-##### 404 - Error
+##### 404 - No Such Entity
 
 ***
 
@@ -78,13 +76,13 @@
 
 #### Responses
 
-##### 200 - OK
+##### 204 - NO CONTENT
 
-##### 404 - Error
+##### 404 - No Such Entity
 
 ***
 
-### GET /entities/{entity-name}/flow
+### GET /entities/{entity-name}/flows
 
 #### Description
 - get all flow details for the entity
@@ -112,11 +110,11 @@
 ]
 ```
 
-##### 404 - Error
+##### 404 - No Such Entity
 
 ***
 
-### GET /entities/{entity-name}/flow/{flow-type}
+### GET /entities/{entity-name}/flows/{flow-type}
 
 #### Description
 - get all flow details of {flow-type} for the entity
@@ -140,11 +138,11 @@
 ]
 ```
 
-##### 404 - Error
+##### 404 - No Such Entity
 
 ***
 
-### GET /entities/{entity-name}/flow/{flow-type}/{flow-name}
+### GET /entities/{entity-name}/flows/{flow-type}/{flow-name}
 
 #### Description
 - get details on the flow of the entity
@@ -166,11 +164,11 @@
 }
 ```
 
-##### 404 - Error
+##### 404 - No Such Entity or Flow
 
 ***
 
-### PUT /entities/{entity-name}/flow/{flow-type}
+### POST /entities/{entity-name}/flows/{flow-type}
 
 #### Description
 - create/update flow
@@ -190,13 +188,13 @@
 ```
 #### Responses
 
-##### 200 - OK
+##### 204 - NO CONTENT
 
-##### 404 - Error
+##### 404 - No Such Entity
 
 ***
 
-### DELETE /entities/{entity-name}/flow/{flow-type}/{flow-name}
+### DELETE /entities/{entity-name}/flows/{flow-type}/{flow-name}
 
 #### description
 - delete flow
@@ -208,13 +206,13 @@
 
 #### Responses
 
-##### 200 - OK
+##### 204 - NO CONTENT
 
-##### 404 - Error
+##### 404 - No Such Entity
 
 ***
 
-### POSt /entities/{entity-name}/flow/{flow-type}{flow-name}/run
+### POST /entities/{entity-name}/flows/{flow-type}{flow-name}/run
 
 #### Description
 - execute flow of the entity
@@ -234,11 +232,11 @@
 }
 ```
 
-##### 404 - Error
+##### 404 - No Such Entity or Flow
 
 ***
 
-### POST /entities/{entity-name}/flow/{flow-type}/{flow-name}/test
+### POST /entities/{entity-name}/flows/{flow-type}/{flow-name}/test
 
 #### Description
 - test a flow
@@ -259,6 +257,6 @@
 }
 ```
 
-##### 404 - Error
+##### 404 - No Such Entity or Flow
 
 ***
