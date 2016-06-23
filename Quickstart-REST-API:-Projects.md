@@ -4,6 +4,8 @@
 - POST /projects
 - GET  /projects/{projectId}
 - DELETE /projects/{projectId}
+- POST /projects/{projectId}/login
+- DELETE /projects/{projectId}/logout
 - POST /projects/{projectId}/initialize
 - GET  /projects/{projectId}/{environment}
 - PUT /projects/{projectId}/{environment}/install
@@ -79,6 +81,30 @@
 
 ### Description
 - Removes a project from the known projects list. Doesn't actually delete anything from disk
+
+#### Responses
+
+##### 204 - NO CONTENT
+
+***
+
+### POST /projects/{projectId}/login
+
+#### Description
+- Logs the user into the projectId hub. Creates a session
+
+#### Responses
+
+##### 204 - NO CONTENT
+
+##### 401 - Auth failed
+
+***
+
+### POST /projects/{projectId}/logout
+
+#### Description
+- Logs the user out of the projectId hub. Deletes the current session
 
 #### Responses
 
