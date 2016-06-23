@@ -16,6 +16,8 @@
 ### Description
 - Return a list of known projects
 
+#### Responses
+
 ##### 200 - OK
 ```json
 [
@@ -41,6 +43,8 @@
 }
 ```
 
+#### Responses
+
 ##### 201 - CREATED
 ```json
 {
@@ -55,6 +59,8 @@
 
 ### Description
 - Gets a project description, status, etc
+
+#### Responses
 
 ##### 200 - OK
 
@@ -73,6 +79,8 @@
 
 ### Description
 - Removes a project from the known projects list. Doesn't actually delete anything from disk
+
+#### Responses
 
 ##### 204 - NO CONTENT
 
