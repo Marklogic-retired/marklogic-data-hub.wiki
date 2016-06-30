@@ -234,6 +234,7 @@
 
 ##### 404 - No Such Entity or Flow
 
+##### 409 - Confict - flow hasn't been deployed.
 ***
 
 ### POST /entities/{entity-name}/flows/{flow-type}/{flow-name}/test
