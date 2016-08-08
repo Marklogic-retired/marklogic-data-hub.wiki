@@ -1,1 +1,144 @@
-todo: put info here
+This page describes the Directory Structure for a Data Hub Framework Project.
+
+```
+|- your-data-hub-dir
+   |- build.gradle
+   |- gradle.properties
+   |- gradle-local.properties
+   |- marklogic-config
+   |- plugins
+      |- entities
+         |- employee
+            |- input
+               |- inputflow 1
+               |- inputflow 2
+               |- ...
+               |- inputflow N
+               |- REST
+            |- harmonize
+               |- harmonizeflow 1
+               |- ...
+               |- harmonizeflow N
+               |- REST
+   |- .tmp
+```
+# build.gradle
+This file allows you to use [Gradle](https://gradle.org/) to configure and manager your Data Hub instance. Visit the [Gradle website](https://gradle.org/) for full documentation on how to configure it.
+
+# gradle.properties
+This properties file defines variables needed by the hub to install and run properly. Ideally you would store values here that apply to all instances of your Data Hub
+
+# gradle-local.properties
+This properties file overrides the variables in gradle.properties for your local environment. If you need to change a value to run locally this is where you would do it.
+
+# gradle-{env}.properties
+The Data Hub Framework looks for various environments based on which override files you have in your hub project. You can have as many environments as you like. Simply create a new override file with the environment name after the dash.
+
+ex: gradle-dev.properties, gradle-qa.properties, gradle-prod.properties
+
+# marklogic-config folder
+This folder contains subfolders and json files used to configure your MarkLogic server. See [ml-gradle wiki](https://github.com/rjrudin/ml-gradle/wiki) for details on what goes in here.
+
+By default the folder contains the barebones config needed for the Data Hub instance to work.
+
+```
+|- marklogic-config
+   |- databases
+      |-final-database.json
+      |- job-database.json
+      |- modules-database.json
+      |- schemas-database.json
+      |- staging-database.json
+      |- trace-database.json
+      |- triggers-database.json
+   |- servers
+      |- final-server.json
+      |- job-server.json
+      |- staging-server.json
+      |- trace-server.json
+```
+
+Each of the above json files conforms to the MarkLogic REST API for creating [databases](http://docs.marklogic.com/REST/PUT/manage/v2/databases/[id-or-name]/properties) or [servers](http://docs.marklogic.com/REST/PUT/manage/v2/servers/[id-or-name]/properties) 
+
+# plugins folder
+This folder contains your server side modules that get deployed into MarkLogic. You can put any server side files in here that you like. When deployed to MarkLogic ./plugins is equivalent to the root uri **/**.
+
+The only caveat is that the **entities** folder is reserved for Hub use and is treated as a special case by the deploy process.
+
+## plugins/entities
+This folder contains your entity definitions. An Entity is a domain object like Employee or SalesOrder. This folder contains two subfolders: **input** and **harmonize**. The Data Hub Framework has custom logic to handle the deploy of this folder to MarkLogic. 
+
+### plugins/entities/input
+The input subfolder contains all of the input flows for a given entity. Input flows are responsible for creating an XML or JSON envelope during content ingest. This folder contains one subfolder for each part of the envelope: content, headers, and triples. You may also optionally include a REST folder which contains custom MarkLogic REST extensions that are related to this input flow.
+
+#### plugins/entities/input/content
+This subfolder contains server side modules (XQuery or Javascript) responsible for creating the content section of your envelope.
+
+#### plugins/entities/input/headers
+This subfolder contains server side modules (XQuery or Javascript) responsible for creating the headers section of your envelope.
+
+#### plugins/entities/input/triples
+This subfolder contains server side modules (XQuery or Javascript) responsible for creating the triples section of your envelope.
+
+#### plugins/entities/input/REST
+This optional subfolder contains server side modules (XQuery or Javascript) and option definitions (XML or JSON) for MarkLogic's REST API.
+
+A typical REST folder can look like this.
+
+```
+|- REST
+   |- options
+   |- transforms
+   |- services
+```
+
+#### plugins/entities/input/REST/options
+This folder contains REST search option definitions (XML or JSON). See the [MarkLogic Query Options Docs](http://docs.marklogic.com/REST/GET/v1/config/query/%5B'default'-or-name%5D) for details. Once deployed, these options are available on the STAGIN server.
+
+#### plugins/entities/input/REST/transforms
+This folder contains REST transform modules (XQuery or Javascript). See the [MarkLogic REST API Docs](http://docs.marklogic.com/guide/rest-dev/transforms) for details.
+
+#### plugins/entities/input/REST/services
+This folder contains REST extension modules (XQuery or Javascript). See the [MarkLogic REST API Docs](http://docs.marklogic.com/guide/rest-dev/extensions) for details. Once deployed, these options are available on the STAGING server.
+
+### plugins/entities/harmonize
+The harmonizer subfolder contains all of the harmonize flows for a given entity. Harmonize flows are responsible for creating an XML or JSON envelope during content harmonization. This folder contains one subfolder for each part of the envelope: content, headers, and triples. It also contains a **collector** and **writer** folder as described below. You may also optionally include a REST folder which contains custom MarkLogic REST extensions that are related to this input flow.
+
+#### plugins/entities/harmonize/collector
+This subfolder contains server side modules (XQuery or Javascript) responsible for returning a list of things to harmonize. Harmonization is a batch process that operates on one or more items. The returned items should be an array of strings. Each string can have any meaning you like: uri, identifier, sequence number, etc.
+
+#### plugins/entities/harmonize/content
+This subfolder contains server side modules (XQuery or Javascript) responsible for creating the content section of your envelope.
+
+#### plugins/entities/harmonize/headers
+This subfolder contains server side modules (XQuery or Javascript) responsible for creating the headers section of your envelope.
+
+#### plugins/entities/harmonize/triples
+This subfolder contains server side modules (XQuery or Javascript) responsible for creating the triples section of your envelope.
+
+#### plugins/entities/harmonize/writer
+This subfolder contains server side modules (XQuery or Javascript) responsible for persisting your envelope into MarkLogic.
+
+#### plugins/entities/harmonize/REST
+This optional subfolder contains server side modules (XQuery or Javascript) and option definitions (XML or JSON) for MarkLogic's REST API.
+
+A typical REST folder can look like this.
+
+```
+|- REST
+   |- options
+   |- transforms
+   |- services
+```
+
+#### plugins/entities/harmonize/REST/options
+This folder contains REST search option definitions (XML or JSON). See the [MarkLogic Query Options Docs](http://docs.marklogic.com/REST/GET/v1/config/query/%5B'default'-or-name%5D) for details. Once deployed, these options are available on the FINAL server.
+
+#### plugins/entities/harmonize/REST/transforms
+This folder contains REST transform modules (XQuery or Javascript). See the [MarkLogic REST API Docs](http://docs.marklogic.com/guide/rest-dev/transforms) for details.
+
+#### plugins/entities/harmonize/REST/services
+This folder contains REST extension modules (XQuery or Javascript). See the [MarkLogic REST API Docs](http://docs.marklogic.com/guide/rest-dev/extensions) for details. Once deployed, these options are available on the FINAL server.
+
+# .tmp folder
+This folder contains temporary Hub artifacts. You may safely ignore it.
