@@ -1,5 +1,5 @@
 ## What is it?
-[[https://raw.githubusercontent.com/marklogic/marklogic-data-hub/design/images/what-is-marklogic-data-hub.png]]
+[[https://raw.githubusercontent.com/marklogic/marklogic-data-hub/design/images/what-is-marklogic-data-hub-gray.png]]
 
 ## How does it work?
 ### Ingest
@@ -9,8 +9,8 @@ First thing is first. Load all of your data into MarkLogic... every last bit. Up
 - [MarkLogic Java Client API](https://github.com/marklogic/java-client-api) - A Java API for interacting with MarkLogic
 - [REST APIs](https://docs.marklogic.com/guide/rest-dev/documents#id_11953) - MarkLogic exposes RESTful APIs for loading content
 
-### Conform
-Now that the data is loaded into the Staging area you will want to conform it. This can be as simple as keeping the data as-is or as involved as you want to make it. Some common actions that can be performed as part of the conformance step are:
+### Harmonize
+Now that the data is loaded into the Staging area you will want to harmonize it. This can be as simple as keeping the data as-is or as involved as you want to make it. Some common actions that can be performed as part of the conformance step are:
 
 - Normalize dates and other fields
 - Enrich data with additional information
