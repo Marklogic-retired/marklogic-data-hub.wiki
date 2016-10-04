@@ -1,4 +1,4 @@
-[[Home]]
-[[Getting Started]]
-[[Hub Basics]]
-[[Advanced Hub Usage]]
+* [[Home]]
+* [[Getting Started]]
+* [[Hub Basics]]
+* [[Advanced Hub Usage]]
