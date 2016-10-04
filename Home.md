@@ -1,5 +1,15 @@
 Welcome to the MarkLogic Data Hub Framework wiki.
 
+# Getting Started with the Data Hub
+
+We recommend you follow our [Getting Started Tutorial](https://marklogic.github.io/marklogic-data-hub/) to get up and running quickly with the Data Hub Framework.
+
+# Advanced Data Hub Usage
+
+Are you ready to move beyond the QuickStart?
+
+
+
 # Initial Design Artifacts
 
 These were used to design the data hub. They may not reflect the current state of the hub as they are from our initial design.
