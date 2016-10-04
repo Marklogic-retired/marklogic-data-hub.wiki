@@ -1,4 +1,4 @@
-[[https://raw.githubusercontent.com/marklogic/marklogic-data-hub/design/images/hub-internals.png]]
+[[https://raw.githubusercontent.com/marklogic/marklogic-data-hub/design/images/hub-internals-gray.png]]
 
 ## How does this thing work?
 
