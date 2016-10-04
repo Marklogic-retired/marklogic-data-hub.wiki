@@ -14,6 +14,8 @@ Welcome to the data-hub-in-a-box wiki!
 
 # Initial Design Artifacts
 
+These were used to design the data hub. They may not reflect the current state of the hub as they are from our initial design.
+
 [[Use Cases]] - scenarios, use cases
 
 [[Requirements Discussions]] - notes that are largely or mostly about requirements
