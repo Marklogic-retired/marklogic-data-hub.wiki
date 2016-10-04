@@ -44,7 +44,7 @@ As an example. Let's say you have 2 data sources that have gender information. P
 With the envelope you can normalize the fields into a preferred format:
 
 ```json
-/conformed-1.json
+/harmonized-1.json
 {
   "headers": [
     { "normalizedGender": "female" }
@@ -55,7 +55,7 @@ With the envelope you can normalize the fields into a preferred format:
   }
 }
 
-/conformed-2.json
+/harmonized-2.json
 {
   "headers": [
     { "normalizedGender": "female" }
@@ -75,17 +75,17 @@ The MarkLogic Data Hub groups your data into Business Entities. These are groupi
 ### Ingest
 During the Ingest phase data is loaded into MarkLogic's staging area. This data can be fed through [Flows](#flows) to create Enveloped versions of the data.
 
-### Conform
-During the Conformance phase data is processed in bulk. The data is moved from the Staging area into the Final area and processed into Envelopes via [Flows](#flows).
+### Harmonize
+During the Harmonize phase data is processed in bulk. The data is moved from the Staging area into the Final area and processed into Envelopes via [Flows](#flows).
 
 ### Flows
-With each Business Entity you can define multiple Input and Conformance Flows. A Flow is a grouping of plugins that work together to create the envelope that holds your data. There is one plugin for each piece of the envelope (headers, triples, and content).
+With each Business Entity you can define multiple Input and Harmonize Flows. A Flow is a grouping of plugins that work together to create the envelope that holds your data. There is one plugin for each piece of the envelope (headers, triples, and content).
 
 - **Content Plugin.** The content plugin tells the system which data to store in the content section of the envelope.
 - **Headers Plugin.** The headers plugin returns a list of headers to store in the headers section of the envelope.
 - **Triples Plugin.** The triples plugin returns a list of semantic triples to store in the triples section of the envelope.
 
-Conformance Flows require two additional plugins:
+Harmonize Flows require two additional plugins:
 
-- **Collector plugin.** The collector plugin returns a list of documents that will be batch processed by the conformance flow.
+- **Collector plugin.** The collector plugin returns a list of documents that will be batch processed by the harmonize flow.
 - **Writer plugin.** The writer plugin is responsible for saving the final envelope to disk.
