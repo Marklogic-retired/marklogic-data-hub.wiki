@@ -3,7 +3,7 @@ We use plugin modules within Flows to transform certain parts of the envelope.
 # The Plugin Types
 
 ## Collector Plugin
-A collector plugin is responsible for returning a list of items to work on. This plugin is only run for Conformance Flows. Conformance flows run on a batch of items. The ids returned from this plugin are the things that get worked on.
+A collector plugin is responsible for returning a list of items to work on. This plugin is only run for Harmonize Flows. Harmonize flows run on a batch of items. The ids returned from this plugin are the things that get worked on.
 
 #### Module Format
 A collector plugin must be defined as an xquery module with the following format:
