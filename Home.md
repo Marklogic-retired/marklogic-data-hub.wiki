@@ -1,12 +1,5 @@
 Welcome to the data-hub-in-a-box wiki!
 
-[[Use Cases]] - scenarios, use cases
-
-[[Requirements Discussions]] - notes that are largely or mostly about requirements
-
-[[Notes and Ideas]] - notes that are smaller or provisional - not an issue or design item yet
-
-
 # QuickStart APIs
 
 [[QuickStart REST API: Projects]] - Projects API for QuickStart
@@ -18,3 +11,12 @@ Welcome to the data-hub-in-a-box wiki!
 [[QuickStart REST API: TaskManager]] - documentation of task manager API of data hub (proposed to be replaced by a consolidated FlowControl API)
 
 [[QuickStart REST API: FlowControl]] - documentation of FlowControl API of data hub
+
+# Initial Design Artifacts
+
+[[Use Cases]] - scenarios, use cases
+
+[[Requirements Discussions]] - notes that are largely or mostly about requirements
+
+[[Notes and Ideas]] - notes that are smaller or provisional - not an issue or design item yet
+
