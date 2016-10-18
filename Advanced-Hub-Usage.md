@@ -1,5 +1,19 @@
 Are you ready to move beyond the QuickStart?
 
+# Using gradle to manage the Hub
+
+The Data Hub Framework allows you to fully manage everything from gradle. An initialized Hub project includes the ml-data-hub gradle plugin in build.gradle for this purpose. To see all the available commands simply run:
+
+```bash
+gradle tasks
+```
+
+Here are some common Tasks:
+- Install the Hub: `gradle mlDeploy`
+- Deploy your Plugins and modules: `gradle mlLoadModules`
+- Uninstall the Hub: `gradle mlUndeploy`
+- Watch your plugins dir for changes and auto-deploy: `gradle mlWatch`
+
 # Running Input Flows
 
 There are several ways to run Input flows.
