@@ -1,5 +1,15 @@
 Are you ready to move beyond the QuickStart?
 
+# Using the Hub from your Java Project
+
+If you are using gradle to manage your Java Project you can include a dependency on the Hub in your build.gradle like so:
+
+```groovy
+dependencies {
+   compile 'com.marklogic:marklogic-data-hub:+'
+}
+```
+
 # Using gradle to manage the Hub
 
 The Data Hub Framework allows you to fully manage everything from gradle. An initialized Hub project includes the ml-data-hub gradle plugin in build.gradle for this purpose. To see all the available commands simply run:
