@@ -6,8 +6,13 @@ Raw data typically corresponds to some existing data source, such as a set of re
 
 Once data is successfully loaded to the Staging database using some process, it can then be harmonized and the harmonized form stored in the Final database. Harmonized data is typically in a usable format that you want to standardize on, serve or supports queries and analytics well. 
 
-_For example,_ you may take a variety of disparate CSV files and JSON messages about medical patients and put them in Staging, and then convert them to industry-standard HL7 medical record documents which you store in Final. This would then support REST services, analytics and other functions on the HL7 documents.
+__For example,__ you may take a variety of disparate CSV files and JSON messages about medical patients and put them in Staging, and then convert them to industry-standard HL7 medical record documents which you store in Final. This would then support REST services, analytics and other functions on the HL7 documents.
 
 # Flows and Plugins
 ## Initial load to Staging
+All initial loads involve sending a number if incoming records to the ingest endpoint. There are two ways to do this. 
+1. Use the QuickStart GUI button to load from a directory (on the QuickStart Server machine). This runs the mlcp code which is included in the DHF as an embedded Jar file (see [[Hub Components]]). This also produces a shell script line that can be used to run mlcp from the command line.
+2. Have some batch job (such as the open-source MarkLogic Batch project) load data to the /v1/documents rest endpoint as described in [[Advanced Hub Usage]].
+
 The Data Hub GUI (the QuickStart GUI) has a button to load data from a file-syste directory (on the same machine that the QuickStart service runs on). This invokes the mlcp Java library, and also provides an mlcp command line as a conveneince. You can copy that command line to a shell script and run manually instead of using the QuickStart GUI from that point, if you like.
+
