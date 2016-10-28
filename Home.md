@@ -9,3 +9,6 @@ We recommend you follow our [Getting Started Tutorial](https://marklogic.github.
 Are you ready to move beyond the QuickStart?
 
 [[Advanced Hub Usage]]
+
+# Hub Documentation
+[[Hub Basics]]
