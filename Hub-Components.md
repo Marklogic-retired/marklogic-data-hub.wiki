@@ -45,6 +45,6 @@ The machine running MarkLogic Server is more often remote. The connection and lo
 ### Jar Organization
 Here are the components described above, with the .jar nesting shown, and which functions are implemented in which jar file.
 
-[[images/images/ProjectJarNestingAndFunctions.png]]
+[[images/ProjectJarNestingAndFunctions.png]]
 
 This illustrates that while the QuickStart GUI is the "face" of the Data Hub Framework, all tasks can be automated, called from Java, and/or run from the command line using the other jars, and without QuickStart-x.x.x.jar.
