@@ -41,3 +41,10 @@ The machine running MarkLogic Server is more often remote. The connection and lo
 * Harmonization Flow from the command line - there is a gradle task to run a Harmonization flow
 * Harmonization Flow from java - the DataHub-x.x.x.jar (which is inside of QuickStart-x.x.x.jar) has methods to run flows or perform other functions
 * Real-time Harmonization - send any content into the Data Hub on the STAGING app server as described in [[Advanced Data Hub Usage]]
+
+### Jar Organization
+Here are the components described above, with the .jar nesting shown, and which functions are implemented in which jar file.
+
+[[images/images/ProjectJarNestingAndFunctions.png]]
+
+This illustrates that while the QuickStart GUI is the "face" of the Data Hub Framework, all tasks can be automated, called from Java, and/or run from the command line using the other jars, and without QuickStart-x.x.x.jar.
