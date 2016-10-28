@@ -25,7 +25,7 @@ In the Envelope Pattern, core content and headers are kept separate. For the Dat
 
 Example:
 
-`
+```
 <envelope xmlns="http://marklogic.com/data-hub/envelope">
   <headers>
     <first-name xmlns="">harvey</first-name>
@@ -53,6 +53,6 @@ Example:
     </identity>
   </content>
 </envelope>
-`
+```
  
 In this example, first name, last name, zip and SSN have been standardized in a system where content records may vary in their representation of this data. There are no triples. The content section contains a joined master record from multiple source records, where the Address has been directly materialized into the overall record to allow easy search and XSLT transform, and serving data via REST.
