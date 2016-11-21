@@ -57,8 +57,8 @@ There are several ways to run Input flows.
   String doc = "<a/>";
   GenericDocumentManager docMgr = databaseClient().newDocumentManager();
   ServerTransform runFlow = new ServerTransform("run-flow");
-  runFlow.addParameter("entity-name", entityName);
-  runFlow.addParameter("flow-name", flowName);
+  runFlow.addParameter("entity", entityName);
+  runFlow.addParameter("flow", flowName);
   docMgr.write(uri, new StringHandle(doc), runFlow);
   ```
 
