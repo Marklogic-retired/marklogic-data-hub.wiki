@@ -34,6 +34,9 @@ Each of the sub-folders maps to a configurable item in the manage API. If you ne
 
 If you prefer to see a real example you can ask MarkLogic to return the format to you by accessing the Management API directly from your browser. Simply navigate to [http://localhost:8002/manage/v2](http://localhost:8002/manage/v2) and start browsing down to the item in question. Then click on the link that says **related-view : properties**. Next click on the **alternative formats : json** link to view the json format.
 
+### Changing the Forest Data Path
+Read the [wiki page on customizing forest data paths](https://github.com/marklogic/marklogic-data-hub/wiki/Customizing-Forest-Configurations).
+
 # Running Input Flows
 
 There are several ways to run Input flows.
