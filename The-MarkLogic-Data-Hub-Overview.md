@@ -11,9 +11,9 @@ There's more in the Getting Started section. But very briefly, here are the step
 1. Download the release quick-start-x.x.x.war (__do not download the source code!__ the .war file "just works")
 2. Copy the war into a clean directory and run it (java -jar quick-start-x.x.x.war) Do not put it in a Java container. Just run it.
 3. Browse to the QuickStart GUI at localhost:8080 and create scaffolding by creating entities and flows
-   * You then replace the default "NO-OP" plugin scaffolding with code to do what you really want for your data
+   * You then replace the default "NO-OP" plugin scaffolding (that is: for each plugin, replace the generated code that just copies data without any useful harmonization or modification) with code to do what you really want for your data
 4. Use the QuickStart GUI to load and harmonize data
-5. Add some REST services (put typical MarkLogic REST configurations in the .../<your-entity>/harmonize/REST/services directory)
+5. Add some REST services (put typical MarkLogic REST configurations, as defined in the MarkLogic REST developer guide, in the .../<your-entity>/harmonize/REST/services directory)
 
 That's about it to start! You'll then have a working Data Hub. Read up on how to do DevOps, indexes or advanced configurations.
 
