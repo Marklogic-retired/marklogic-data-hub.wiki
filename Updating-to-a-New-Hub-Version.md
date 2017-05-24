@@ -40,7 +40,7 @@ Now you can go through the json files and remove settings that are overrides.
 
 Please not that the upgrade wizard does this task for you. You should really consider using it.
 
-## Update the Hub Confifg in MarkLogic
+## Update the Hub Config in MarkLogic
 
 Once you have fixed your build.gradle file you need to run the gradle task to redeploy the hub into MarkLogic.
 
@@ -48,3 +48,92 @@ Once you have fixed your build.gradle file you need to run the gradle task to re
 gradle mlDeploy
 ```
 
+# 1.1.3
+
+### Updated gradle.properties
+
+Here's the boilerplate
+
+```properties
+# These settings are used by the Data Hub Framework when
+# communicating with MarkLogic.
+# The values in this file are meant as project-wide settings.
+# You can override these properties for a specific environment
+# by creating a gradle-{environment}.properties file.
+# For example, to create a properties file for your prod environment create a file
+# named gradle-prod.properties.
+#
+# ....
+mlHost=localhost
+
+# Your MarkLogic Username and Password
+mlUsername=
+mlPassword=
+
+# If specified, the manage username/password combo is used with the ML Management REST API for managing application
+# resources; this user must have the manage-admin and rest-admin roles.
+#
+# If these are not set, then mlUsername/mlPassword is used for managing application resources.
+# mlManageUsername=
+# mlManagePassword=
+
+# If specified, the admin username/password combo is used with the ML Management REST API for creating users and roles. This
+# user must have the manage-admin or admin role. A good practice is to use your admin account here to create app-specific
+# users and roles, which can then be used as mlManageUsername/mlManagePassword and mlUsername/mlPassword.
+#
+# These properties are also used for connecting to the admin application on port 8001 - e.g. for initializing ML and for
+# waiting for ML to restart.
+#
+# If these properties are not set, then mlUsername/mlPassword will be used.
+# mlAdminUsername=
+# mlAdminPassword=
+
+# If specified, these values can override where the DHF thinks
+# MarkLogic default ports are at. You would only use this if you
+# have changed the ports on which MarkLogic listens
+#
+# mlAppServicesPort=8000
+# mlAdminPort=8001
+# mlManagePort=8002
+
+mlStagingAppserverName=data-hub-STAGING
+mlStagingPort=8010
+mlStagingDbName=data-hub-STAGING
+mlStagingForestsPerHost=4
+mlStagingAuth=digest
+
+mlFinalAppserverName=data-hub-FINAL
+mlFinalPort=8011
+mlFinalDbName=data-hub-FINAL
+mlFinalForestsPerHost=4
+mlFinalAuth=digest
+
+mlTraceAppserverName=data-hub-TRACING
+mlTracePort=8012
+mlTraceDbName=data-hub-TRACING
+mlTraceForestsPerHost=1
+mlTraceAuth=digest
+
+mlJobAppserverName=data-hub-JOBS
+mlJobPort=8013
+mlJobDbName=data-hub-JOBS
+mlJobForestsPerHost=1
+mlJobAuth=digest
+
+mlModulesDbName=data-hub-MODULES
+mlModulesForestsPerHost=1
+
+mlTriggersDbName=data-hub-TRIGGERS
+mlTriggersForestsPerHost=1
+
+mlSchemasDbName=data-hub-SCHEMAS
+mlSchemasForestsPerHost=1
+
+# You can override this to specify an alternate folder for your
+# custom forest info. Defaults to user-config/forests/
+# mlCustomForestPath=forests
+
+# The name of the Role to create for Hub Access
+mlHubUserRole=data-hub-role
+mlHubUserName=data-hub-user
+```
