@@ -52,7 +52,7 @@ There are several ways to run Input flows.
   ```
   curl --anyauth --user user:password -T ./my-content -i \
     -H "Content-type: application/xml" \
-    http://localhost:8010/v1/documents?uri=/shakespeare/plays/a_and_c.xml&transform=run-flow&trans:entity=YourEntityName&trans:flow=YourFlowName&trans:flowType=input&trans:jobId=someString
+    http://localhost:8010/v1/documents?uri=/shakespeare/plays/a_and_c.xml&transform=run-flow&trans:entity=YourEntityName&trans:flow=YourFlowName&trans:flowType=input&trans:job-id=someString
   ```
 
 3. Via the [MarkLogic Java Client API](https://developer.marklogic.com/products/java). You must specify the appropriate transform for the flow to be run:
