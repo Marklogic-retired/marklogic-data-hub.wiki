@@ -3,7 +3,7 @@ We use plugin modules within Flows to transform certain parts of the envelope.
 # The Plugin Types
 
 ## Collector Plugin
-A collector plugin is responsible for returning a list of items to work on. This plugin is only run for Harmonize Flows. Harmonize flows run on a batch of items. The ids returned from this plugin are the things that get worked on.
+A collector plugin is responsible for returning a list of items to work on. This plugin is only run for Harmonize Flows. Harmonize flows run on a batch of items. The ids returned from this plugin are the things that get worked on. **This plugin runs in query mode.**
 
 #### Module Format
 A collector plugin must be defined as an xquery module with the following format:
@@ -48,7 +48,7 @@ module.exports = {
 
 ```
 ## Content Plugin
-A content plugin is responsible for transforming input data into a normalized or canonical format to store in the final document(s).
+A content plugin is responsible for transforming input data into a normalized or canonical format to store in the final document(s). **This plugin runs in query mode.**
 
 #### Module format
 A content plugin must be defined as an xquery module with the following format:
@@ -118,7 +118,7 @@ module.exports = {
 };
 ```
 ## Headers Plugin
-A headers plugin is responsible for extracting header items from the content. This is useful for normalizing common fields (hire-date, last-updated, etc). MarkLogic can be configured to index these items for better querying of data.
+A headers plugin is responsible for extracting header items from the content. This is useful for normalizing common fields (hire-date, last-updated, etc). MarkLogic can be configured to index these items for better querying of data. **This plugin runs in query mode.**
 
 #### Module format
 A headers plugin must be defined as an xquery module with the following format:
@@ -171,7 +171,7 @@ module.exports = {
 ```
 
 ## Triples Plugin
-A triples plugin is responsible for extracting semantic triples from the source content.
+A triples plugin is responsible for extracting semantic triples from the source content. **This plugin runs in query mode.**
 
 #### Module format
 A triples plugin must be defined as an xquery module with the following format:
@@ -227,7 +227,7 @@ module.exports = {
 ```
 
 ## Writer Plugin
-A writer plugin is responsible for writing the final envelope to the database.
+A writer plugin is responsible for writing the final envelope to the database. **This plugin runs in update mode.**
 
 #### Module format
 A writer plugin must be defined as an xquery module with the following format:
