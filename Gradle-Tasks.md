@@ -1,0 +1,109 @@
+# MarkLogic Data Hub Setup tasks
+## hubEnableDebugging
+Enable Extra Debugging within the Data Hub Framework
+```
+gradle hubEnableDebugging
+```
+---
+## hubDisableDebugging
+Disable Extra Debugging within the Data Hub Framework
+```
+gradle hubDisableDebugging
+```
+---
+## hubEnableTracing
+Enable Tracing within the Data Hub Framework
+```
+gradle hubEnableTracing
+```
+---
+## hubDisableTracing
+Disable Tracing within the Data Hub Framework
+```
+gradle hubDisableTracing
+```
+---
+## hubInstallModules
+Install the Data Hub Framework's built-in modules into MarkLogic
+```
+gradle hubInstallModules
+```
+---
+## hubInfo
+Print out some basic info about the Data Hub Framework config
+```
+gradle hubInfo
+```
+# MarkLogic Data Hub Scaffolding tasks
+## hubInit
+Initialize the current directory as a Data Hub Framework project
+```
+gradle hubInit
+```
+---
+## hubCreateEntity
+Create a boilerplate entity
+```
+gradle hubCreateEntity -PentityName=yourentityname
+```
+### Parameters
+#### Required
+entityName
+
+---
+## hubCreateInputFlow
+Create an input flow
+```
+gradle hubCreateInputFlow -PentityName=yourentityname -PflowName=yourflowname [-PdataFormat=(xml|json)]
+```
+### Parameters
+#### Required
+entityName, flowName
+#### Optional
+dataFormat
+#### Default Values
+- dataFormat=xml or json
+
+# MarkLogic Data Hub Flow Management tasks
+## hubCreateHarmonizeFlow
+Create a harmonize flow
+```
+gradle hubCreateHarmonizeFlow \
+  -PentityName=yourentityname \
+  -PflowName=yourflowname \
+  -PdataFormat=(xml|json)
+```
+### Parameters
+#### Required
+entityName, flowName
+#### Optional
+dataFormat
+#### Default Values
+- dataFormat=xml or json
+
+# MarkLogic Data Hub Flow Management tasks
+## hubRunFlow
+Run a flow
+```
+gradle hubRunFlow \
+  -PentityName=yourentityname \
+  -PflowName=yourflowname \
+  -PflowType=(input|harmonize) \
+  -PbatchSize=100 \
+  -PthreadCount=4 \
+  -PsourceDB=(staging|final) \
+  -PdestDB=(staging|final) \
+  -PshowOptions=(true|false)
+```
+
+### Parameters
+#### Required
+entityName, flowName, flowType
+#### Optional
+batchSize, threadCount, sourceDB, destDB, showOptions
+#### Default Values
+- batchSize=100
+- threadCount=4
+- sourceDB=staging
+- destDB=final
+- showOptions=false
