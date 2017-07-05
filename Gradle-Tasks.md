@@ -107,3 +107,24 @@ batchSize, threadCount, sourceDB, destDB, showOptions
 - sourceDB=staging
 - destDB=final
 - showOptions=false
+
+### Passing Extra Options
+You can also pass arbitrary key=value parameters to your flows. These key=value pairs will be available in the $options (xqy) or options (sjs) passed to your flows.
+
+Simply prefix your keys with dhf:
+```
+gradle hubRunFlow \
+  -PentityName=yourentityname \
+  -PflowName=yourflowname \
+  -PflowType=harmonize \
+  -PdhfmyKey=myValue \
+  -PdhfMyOtherKey=myOtherValue
+```
+
+then you will get something like this in your options:
+```json
+  {
+    "myKey": "myValue",
+    "myOtherKey": "myOtherValue"
+  }
+```
