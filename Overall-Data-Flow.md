@@ -12,10 +12,10 @@ __For example,__ you may take a variety of disparate CSV files and JSON messages
 ### Initial load to Staging
 All initial loads involve sending a number if incoming records to the ingest endpoint. There are two ways to do this. 
 1. Use the QuickStart GUI button to load from a directory (on the QuickStart Server machine). This runs the mlcp code which is included in the DHF as an embedded Jar file (see [[Hub Components]]). This also produces a shell script line that can be used to run mlcp from the command line.
-2. Have some batch job (such as the open-source MarkLogic Batch project https://github.com/sastafford/marklogic-spring-batch) load data to the /v1/documents rest endpoint as described in [[Advanced Hub Usage]].
+2. Have some batch job (such as the open-source MarkLogic Batch project https://github.com/marklogic-community/marklogic-spring-batch) load data to the /v1/documents rest endpoint as described in [[Advanced Hub Usage]].
 
 #### Loading raw data to the Staging DB using the QuickStart GUI or mlcp
-The Data Hub GUI (the QuickStart GUI) has a button to load data from a file-syste directory (on the same machine that the QuickStart service runs on). This invokes the mlcp Java library, and also provides an mlcp command line as a conveneince. You can copy that command line to a shell script and run manually instead of using the QuickStart GUI from that point, if you like.
+The Data Hub GUI (the QuickStart GUI) has a button to load data from a file-system directory (on the same machine that the QuickStart service runs on). This invokes the mlcp Java library, and also provides an mlcp command line as a convenience. You can copy that command line to a shell script and run manually instead of using the QuickStart GUI from that point, if you like.
 
 The ingest flow will automatically be run (due to the -transform_module "/com.marklogic.hub/mlcp-flow-transform.xqy" parameter specified for mlcp loading, and associated -transform_param settings).
 
@@ -42,17 +42,17 @@ The purpose of each plugin is:
 #### Plugins called during the Harmonize Flow
 The diagram then shows the Harmonize Flows moving data from the Staging DB to the Final DB, by applying 6 plugins: _collector, content, headers, triples, writer._
 
-This process *also runs on the data-hub-STAGING application server* with the Staging DB as the default database. This is because the reading and transforming of content in staging is the main fucntion of this Flow. Only the writer plugin is run against the Final DB (by way of a function-invoke() or eval() that is embedded in the Hub Framework, which you don't need to implement).
+This process *also runs on the data-hub-STAGING application server* with the Staging DB as the default database. This is because the reading and transforming of content in staging is the main function of this Flow. Only the writer plugin is run against the Final DB (by way of a function-invoke() or eval() that is embedded in the Hub Framework, which you don't need to implement).
 
 The purpose of each plugin is:
 * collector: define the set of IDS or URIs to process in the staging database. This typically defines a type or class of data to be processed with this Harmonize Flow because it is formatted the same.
 * content: *the main work of the Data Hub Framework* - turn the raw data in some format into the desired final format. Often, only some data is harmonized, and other data is kept in raw form, and possibly harmonized later if needed.
-** if many documents in Staging will be combined into one Harmoinzed document in Final, the related documents should be queried here.
+** if many documents in Staging will be combined into one Harmonized document in Final, the related documents should be queried here.
 * headers: add additional data, such as formatted or indexible fields, aggregates, security control markings etc.
 * triples: project the data into the world of semantic triples (like RDF) so that SPARQL and OWL can be used to query this subset of the data
 * writer: unlike ingest, you control the ingest directly in the Harmonize flow, and do so by implementing this plugin. The writer will specify URI, collections, permissions, and can write multiple documents if needed.
 
 ## Summary
-Data flows from external sources, through Input Flows to become raw data in the Staging DB. The Harmoinze Flows then gather data from the Staging DB and combine and transform it into a new form which is stored in the Final DB.
+Data flows from external sources, through Input Flows to become raw data in the Staging DB. The Harmonize Flows then gather data from the Staging DB and combine and transform it into a new form which is stored in the Final DB.
 
 The developers implementing an Operational Data Hub (ODH) with this framework will write code for these plugins, as well as any REST services to serve and access the Final data.
