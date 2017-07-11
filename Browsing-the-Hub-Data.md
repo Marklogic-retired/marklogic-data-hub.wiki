@@ -1,3 +1,5 @@
+## WARNING: This information is extremely stale. Data browsing is now built into the QuickStart UI.
+
 You created a Hub. You loaded data. You harmonized. But now you want to see the data.
 
 This wiki will show you how to get up and running quickly with the Spring Boot Slush Generator project by @rjrudin https://github.com/rjrudin/slush-marklogic-spring-boot.
