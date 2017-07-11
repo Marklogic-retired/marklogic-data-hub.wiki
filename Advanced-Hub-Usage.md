@@ -18,7 +18,7 @@ The Data Hub Framework allows you to fully manage everything from gradle. An ini
 gradle tasks
 ```
 
-Or you can view the list of [All ml-gradle Tasks](https://github.com/rjrudin/ml-gradle/wiki/All-tasks) on the ml-gradle github wiki.
+Or you can view the list of [All ml-gradle Tasks](https://github.com/marklogic-community/ml-gradle/wiki/All-tasks) on the ml-gradle github wiki.
 
 Here are some common Tasks:
 - Install the Hub: `gradle mlDeploy`
