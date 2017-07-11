@@ -3,9 +3,15 @@ This page describes the Directory Structure for a Data Hub Framework Project.
 ```
 |- your-data-hub-dir
    |- build.gradle
+   |- gradle
+      |- wrapper
+         |- gradle-wrapper.jar
+         |- gradle-wrapper.properties
    |- gradle.properties
    |- gradle-local.properties
-   |- marklogic-config
+   |- gradlew
+   |- gradlew.bat
+   |- hub-internal-config
    |- plugins
       |- entities
          |- employee
@@ -20,10 +26,14 @@ This page describes the Directory Structure for a Data Hub Framework Project.
                |- ...
                |- harmonizeflow N
                |- REST
+   |- user-config
    |- .tmp
 ```
 # build.gradle
 This file allows you to use [Gradle](https://gradle.org/) to configure and manager your Data Hub instance. Visit the [Gradle website](https://gradle.org/) for full documentation on how to configure it.
+
+# gradle
+This directory houses the gradle wrapper. When you provision a new Data Hub Framework project you get the gradle wrapper. Gradle Wrapper is a specific, local version of gradle. You can use the wrapper to avoid having to install gradle on your system.
 
 # gradle.properties
 This properties file defines variables needed by the hub to install and run properly. Ideally you would store values here that apply to all instances of your Data Hub
@@ -36,21 +46,30 @@ The Data Hub Framework looks for various environments based on which override fi
 
 ex: gradle-dev.properties, gradle-qa.properties, gradle-prod.properties
 
-# marklogic-config folder
-This folder contains subfolders and json files used to configure your MarkLogic server. See [ml-gradle wiki](https://github.com/rjrudin/ml-gradle/wiki) for details on what goes in here.
+# gradlew, gradlew.bat
+These are the *nix and Windows executable files to run the gradle wrapper. Gradle Wrapper is a specific, local version of gradle. You can use the wrapper to avoid having to install gradle on your system.
 
-By default the folder contains the barebones config needed for the Data Hub instance to work.
+# hub-internal-config folder
+This folder contains subfolders and json files used to configure your MarkLogic server. These files represent the minimum configuration necessary for the Data Hub Framework to function. Do not edit anything in this directory. Instead, go edit inside of the [user-config folder](#user-config-folder).
 
 ```
 |- marklogic-config
    |- databases
-      |-final-database.json
+      |- final-database.json
       |- job-database.json
       |- modules-database.json
       |- schemas-database.json
       |- staging-database.json
       |- trace-database.json
       |- triggers-database.json
+   |- mimetypes
+      |- woff.json
+      |- woff2.json
+   |- security
+      |- roles
+         |- data-hub-role.json
+      |- users
+         |- data-hub-user.json
    |- servers
       |- final-server.json
       |- job-server.json
@@ -139,6 +158,11 @@ This folder contains REST transform modules (XQuery or Javascript). See the [Mar
 
 #### plugins/entities/harmonize/REST/services
 This folder contains REST extension modules (XQuery or Javascript). See the [MarkLogic REST API Docs](http://docs.marklogic.com/guide/rest-dev/extensions) for details. Once deployed, these options are available on the FINAL server.
+
+# user-config folder
+This folder contains subfolders and json files used to configure your MarkLogic server.
+See [ml-gradle wiki](https://github.com/marklogic-community/ml-gradle/wiki) for details on what goes in here.
+Any json files you put here will be merged with the hub-internal-config configurations by the Data Hub Framework upon deploy.
 
 # .tmp folder
 This folder contains temporary Hub artifacts. You may safely ignore it.
