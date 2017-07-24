@@ -1,0 +1,45 @@
+This is a checklist for creating a new DHF release
+
+### 1. Create a git flow release:
+`git flow release start 2.0.0-rc.1`
+
+### 2. Update the version number in any relevant file
+  - $dir/gradle.properties
+  - $dir/README
+  - I generally grep for every occurrence of the previous version then update them. You can safely ignore CHANGELOG
+
+### 3. Update ChangeLog. I use a tool called [github_changelog_generator](https://skywinder.github.io/github-changelog-generator/)
+
+```bash
+github_changelog_generator
+```
+
+You should give it a github token so that it can work the best: https://github.com/settings/tokens
+
+### 4. Run the tests
+`docker-compose run marklogic`
+
+### 5. Checkin your changes
+```bash
+git add .
+git commit -m "prepping release 2.0.0-rc.1
+```
+
+### 6. Finish the git flow release
+`git flow release finish 2.0.0-rc.1`
+
+### 7. Push all changes/tags
+`git push origin 2.0-develop 2.0-master --tags`
+
+### 8. Edit the Release on https://github.com/marklogic-community/marklogic-data-hub/releases
+ - edit the newly added release.
+ - set the Release Title to the version number "2.0.0-rc.1"
+ - upload the quickstart war file.
+ - paste in the latest changes from Changelog
+
+### 9. email to relevant mailing lists
+
+### 10. tweet
+Make sure to mention #MarkLogic. Also point to the release page.
+
+### 11. rejoice
