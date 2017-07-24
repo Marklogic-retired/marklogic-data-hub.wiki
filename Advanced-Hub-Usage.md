@@ -68,7 +68,7 @@ There are several ways to run Input flows.
 
 # Running Harmonize Flows
 
-1. Use the MarkLogic Data Hub Jar
+## 1. Use the MarkLogic Data Hub Jar
   In your Java application you can include the jar as a dependency. Then you can invoke a flow using the FlowManager class.
   ```java
     /* TODO: make this example complete */
@@ -76,7 +76,27 @@ There are several ways to run Input flows.
     flowManager.runFlow()
   ```
 
-2. Use Gradle. The ml-data-hub gradle plugin lets you do Hub stuff from the gradle command line. To run a flow:
+## 2. Use Gradle. The ml-data-hub gradle plugin lets you do Hub stuff from the gradle command line. To run a flow:
   ```bash
     gradle hubRunFlow -PentityName=yourEntityName -PflowName=yourFlowName -PflowType=harmonize
   ```
+
+## 3. REST Only. You can also invoke a Harmonize flow via the flow Rest extension. The caveat here is that you will not be able to run the collector. You can only run the other plugins. The reason for this is that Java invokes the collector. It then parallelizes the results and calls flow Rest extension with batches of ids.
+
+First, you need the Flow XML. Get it Here:
+```
+GET /v1/resources/flow?rs:entity-name=EntityName&rs:flow-name=FlowName&rs:flow-type=harmonize
+```
+
+Then you can POST the Flow XML to the same endpoint with an identifier and job id.
+
+```
+POST /v1/resources/flow?rs:identifier=someIdentifier&rs:job-id=SomeJobID
+```
+
+
+The parameters are:
+- rs:identifier (the identifier of the document(s) to operate on. could
+- rs:job-id (a job id. any string is legit)
+- rs:target-database (the name of the target database)
+- rs:options (a json object with key/value pairs)
