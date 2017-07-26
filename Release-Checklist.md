@@ -42,15 +42,18 @@ git commit -m "prepping release 2.0.0-rc.1
 gradle bintrayUpload
 ```
 
-### 10. Push Gradle Plugin to cloud
+### 10. Login to bintray and publish the uploaded release
+https://bintray.com/paxtonhare/maven/marklogic-data-hub
+
+### 11. Push Gradle Plugin to cloud
 ```
 cd ml-data-hub-plugin
 gradle publishplugins
 ```
 
-### 11. email to relevant mailing lists
+### 12. email to relevant mailing lists
 
-### 12. tweet
+### 13. tweet
 Make sure to mention #MarkLogic. Also point to the release page.
 
-### 13. rejoice
+### 14. rejoice
