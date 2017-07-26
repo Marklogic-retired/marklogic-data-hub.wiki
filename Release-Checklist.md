@@ -37,9 +37,20 @@ git commit -m "prepping release 2.0.0-rc.1
  - upload the quickstart war file.
  - paste in the latest changes from Changelog
 
-### 9. email to relevant mailing lists
+### 9. Push DHF jar to Bintray
+```bash
+gradle bintrayUpload
+```
 
-### 10. tweet
+### 10. Push Gradle Plugin to cloud
+```
+cd ml-data-hub-plugin
+gradle publishplugins
+```
+
+### 11. email to relevant mailing lists
+
+### 12. tweet
 Make sure to mention #MarkLogic. Also point to the release page.
 
-### 11. rejoice
+### 13. rejoice
