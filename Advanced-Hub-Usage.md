@@ -30,7 +30,7 @@ Here are some common Tasks:
 
 The marklogic-config folder holds sub-folders containing JSON files. These files are used by ml-gradle to configure MarkLogic Server.
 
-Each of the sub-folders maps to a configurable item in the manage API. If you need an example of what one of these files looks like you can see the list of fields in the [REST API docs](http://docs.marklogic.com/REST/management). Simply browse to the appropriate item's properties (GET) link. For example, [here is the link for databases.](http://docs.marklogic.com/REST/GET/manage/v2/databases/[id-or-name]/properties) Simply scroll down to the Usage section at the end for a list of all the properties.
+Each of the sub-folders maps to a configurable item in the manage API. If you need an example of what one of these files looks like you can see the list of fields in the [REST API docs](https://docs.marklogic.com/REST/management). Simply browse to the appropriate item's properties (GET) link. For example, [here is the link for databases.](https://docs.marklogic.com/REST/GET/manage/v2/databases/[id-or-name]/properties) Simply scroll down to the Usage section at the end for a list of all the properties.
 
 If you prefer to see a real example you can ask MarkLogic to return the format to you by accessing the Management API directly from your browser. Simply navigate to [http://localhost:8002/manage/v2](http://localhost:8002/manage/v2) and start browsing down to the item in question. Then click on the link that says **related-view : properties**. Next click on the **alternative formats : json** link to view the json format.
 
