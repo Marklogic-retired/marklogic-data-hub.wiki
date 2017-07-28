@@ -77,7 +77,7 @@ This folder contains subfolders and json files used to configure your MarkLogic 
       |- trace-server.json
 ```
 
-Each of the above json files conforms to the MarkLogic REST API for creating [databases](http://docs.marklogic.com/REST/PUT/manage/v2/databases/[id-or-name]/properties) or [servers](http://docs.marklogic.com/REST/PUT/manage/v2/servers/[id-or-name]/properties) 
+Each of the above json files conforms to the MarkLogic REST API for creating [databases](https://docs.marklogic.com/REST/PUT/manage/v2/databases/[id-or-name]/properties) or [servers](https://docs.marklogic.com/REST/PUT/manage/v2/servers/[id-or-name]/properties) 
 
 # plugins folder
 This folder contains your server side modules that get deployed into MarkLogic. You can put any server side files in here that you like. When deployed to MarkLogic ./plugins is equivalent to the root uri **/**.
@@ -112,13 +112,13 @@ A typical REST folder can look like this.
 ```
 
 #### plugins/entities/input/REST/options
-This folder contains REST search option definitions (XML or JSON). See the [MarkLogic Query Options Docs](http://docs.marklogic.com/REST/GET/v1/config/query/%5B'default'-or-name%5D) for details. Once deployed, these options are available on the STAGIN server.
+This folder contains REST search option definitions (XML or JSON). See the [MarkLogic Query Options Docs](https://docs.marklogic.com/REST/GET/v1/config/query/%5B'default'-or-name%5D) for details. Once deployed, these options are available on the STAGIN server.
 
 #### plugins/entities/input/REST/transforms
-This folder contains REST transform modules (XQuery or Javascript). See the [MarkLogic REST API Docs](http://docs.marklogic.com/guide/rest-dev/transforms) for details.
+This folder contains REST transform modules (XQuery or Javascript). See the [MarkLogic REST API Docs](https://docs.marklogic.com/guide/rest-dev/transforms) for details.
 
 #### plugins/entities/input/REST/services
-This folder contains REST extension modules (XQuery or Javascript). See the [MarkLogic REST API Docs](http://docs.marklogic.com/guide/rest-dev/extensions) for details. Once deployed, these options are available on the STAGING server.
+This folder contains REST extension modules (XQuery or Javascript). See the [MarkLogic REST API Docs](https://docs.marklogic.com/guide/rest-dev/extensions) for details. Once deployed, these options are available on the STAGING server.
 
 ### plugins/entities/harmonize
 The harmonizer subfolder contains all of the harmonize flows for a given entity. Harmonize flows are responsible for creating an XML or JSON envelope during content harmonization. This folder contains one subfolder for each part of the envelope: content, headers, and triples. It also contains a **collector** and **writer** folder as described below. You may also optionally include a REST folder which contains custom MarkLogic REST extensions that are related to this input flow.
@@ -151,13 +151,13 @@ A typical REST folder can look like this.
 ```
 
 #### plugins/entities/harmonize/REST/options
-This folder contains REST search option definitions (XML or JSON). See the [MarkLogic Query Options Docs](http://docs.marklogic.com/REST/GET/v1/config/query/%5B'default'-or-name%5D) for details. Once deployed, these options are available on the FINAL server.
+This folder contains REST search option definitions (XML or JSON). See the [MarkLogic Query Options Docs](https://docs.marklogic.com/REST/GET/v1/config/query/%5B'default'-or-name%5D) for details. Once deployed, these options are available on the FINAL server.
 
 #### plugins/entities/harmonize/REST/transforms
-This folder contains REST transform modules (XQuery or Javascript). See the [MarkLogic REST API Docs](http://docs.marklogic.com/guide/rest-dev/transforms) for details.
+This folder contains REST transform modules (XQuery or Javascript). See the [MarkLogic REST API Docs](https://docs.marklogic.com/guide/rest-dev/transforms) for details.
 
 #### plugins/entities/harmonize/REST/services
-This folder contains REST extension modules (XQuery or Javascript). See the [MarkLogic REST API Docs](http://docs.marklogic.com/guide/rest-dev/extensions) for details. Once deployed, these options are available on the FINAL server.
+This folder contains REST extension modules (XQuery or Javascript). See the [MarkLogic REST API Docs](https://docs.marklogic.com/guide/rest-dev/extensions) for details. Once deployed, these options are available on the FINAL server.
 
 # user-config folder
 This folder contains subfolders and json files used to configure your MarkLogic server.
