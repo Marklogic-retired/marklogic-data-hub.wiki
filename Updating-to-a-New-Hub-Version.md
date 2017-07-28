@@ -36,9 +36,9 @@ gradle hubInit
 
 Next you should rename your **marklogic-config** directory to **user-config**.
 
-Now you can go through the json files and remove settings that are overrides.
+Now you can go through the json files and remove any of the standard settings. The purpose of these json files is to provide your changes. Any setting that matches what is in the hub-internal-config dir can be removed as it is already a default.
 
-Please not that the upgrade wizard does this task for you. You should really consider using it.
+Please note that the upgrade wizard does this task for you. You should really consider using it.
 
 ## Update the Hub Config in MarkLogic
 
