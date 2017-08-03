@@ -137,3 +137,13 @@ mlSchemasForestsPerHost=1
 mlHubUserRole=data-hub-role
 mlHubUserName=data-hub-user
 ```
+
+# 1.1.4
+
+added some properties to gradle.properties.
+
+You only need to add this if you really need to alter the permissions.
+
+```properties
+mlModulePermissions=rest-admin,read,rest-admin,update,rest-extension-user,execute
+```
