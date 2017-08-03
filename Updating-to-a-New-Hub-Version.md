@@ -38,7 +38,7 @@ Next you should rename your **marklogic-config** directory to **user-config**.
 
 Now you can go through the json files and remove any of the standard settings. The purpose of these json files is to provide your changes. Any setting that matches what is in the hub-internal-config dir can be removed as it is already a default.
 
-Please note that the upgrade wizard does this task for you. You should really consider using it.
+Please note that QuickStart has an upgrade wizard that does this task for you. You should really consider using it. Simply run a newer version of QuickStart. It will detect that an upgrade is needed and offer to upgrade for you.
 
 ## Update the Hub Config in MarkLogic
 
