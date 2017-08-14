@@ -91,8 +91,8 @@ gradle hubRunFlow \
   -PflowType=(input|harmonize) \
   -PbatchSize=100 \
   -PthreadCount=4 \
-  -PsourceDB=(staging|final) \
-  -PdestDB=(staging|final) \
+  -PsourceDB=data-hub-STAGING\
+  -PdestDB=data-hub-FINAL \
   -PshowOptions=(true|false)
 ```
 
@@ -100,12 +100,16 @@ gradle hubRunFlow \
 #### Required
 entityName, flowName, flowType
 #### Optional
-batchSize, threadCount, sourceDB, destDB, showOptions
+- **batchSize** - the number of items to include in a batch.
+- **threadCount** - the number of threads to run
+- **sourceDB** - the name of the database to run against
+- **destDB** - the name of the database to put harmonized results into
+- **showOptions** - whether or not to print out options that were passed in to the command
 #### Default Values
 - batchSize=100
 - threadCount=4
-- sourceDB=staging
-- destDB=final
+- sourceDB=the name of your staging db
+- destDB=the name of your final db
 - showOptions=false
 
 ### Passing Extra Options
