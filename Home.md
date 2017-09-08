@@ -12,3 +12,6 @@ Are you ready to move beyond the QuickStart?
 
 # Hub Documentation
 [[Hub Basics]]
+
+# Deploying and configuring beyond the basics
+[[Hub ml-gradle Use]]
