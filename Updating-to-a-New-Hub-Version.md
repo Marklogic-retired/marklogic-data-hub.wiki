@@ -147,3 +147,13 @@ You only need to add this if you really need to alter the permissions.
 ```properties
 mlModulePermissions=rest-admin,read,rest-admin,update,rest-extension-user,execute
 ```
+
+# 2.0.0-rc.2
+
+Starting in 2.0.0-rc.2 there is now a gradle command to update your Data Hub installation.
+
+```bash
+./gradlew hubUpdate
+```
+
+You will want to either use the QuickStart app to update or use the gradle command.
