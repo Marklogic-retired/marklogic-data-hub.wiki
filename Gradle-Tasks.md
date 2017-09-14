@@ -121,8 +121,8 @@ gradle hubRunFlow \
   -PentityName=yourentityname \
   -PflowName=yourflowname \
   -PflowType=harmonize \
-  -PdhfmyKey=myValue \
-  -PdhfMyOtherKey=myOtherValue
+  -Pdhf.myKey=myValue \
+  -Pdhf.myOtherKey=myOtherValue
 ```
 
 then you will get something like this in your options:
