@@ -24,7 +24,9 @@ import module namespace dhf = "http://marklogic.com/dhf" at "/com.marklogic.hub/
 - [Content Context](#content-context)
 - [Headers Context](#headers-context)
 - [Triples Context](#triples-context)
+- [Writer Context](#writer-context)
 - [Add Trace Input](#add-trace-input)
+- [Log Trace](#log-trace)
 
 ### Run
 
@@ -286,8 +288,11 @@ return
 Creates a context for a content plugin. This is a convenience method for [Context](#context) and merely uses the label "content".
 
 ```xquery
-declare function dhf:content-context() as json:object
+declare function dhf:content-context([$raw-content]) as json:object
 ```
+
+#### Parameters
+- **raw-content** (optional) - the raw content passed into an input flow
 
 #### Returns
 A context object for use in [the Run function](#run). This context object contains the label "content"
@@ -323,8 +328,11 @@ return
 Creates a context for a headers plugin. This is a convenience method for [Context](#context) and merely uses the label "headers".
 
 ```xquery
-declare function dhf:headers-context() as json:object
+declare function dhf:headers-context($content) as json:object
 ```
+
+#### Parameters
+- **content** - the output from the content plugin
 
 #### Returns
 A context object for use in [the Run function](#run). This context object contains the label "headers"
@@ -334,7 +342,8 @@ A context object for use in [the Run function](#run). This context object contai
 ```javascript
 const dhf = require('/com.marklogic.hub/dhf.xqy');
 
-var context = dhf.headersContext();
+var content = {};
+var context = dhf.headersContext(content);
 var result = dhf.run(context, function() {
   return 1;
 });
@@ -345,7 +354,8 @@ var result = dhf.run(context, function() {
 import module namespace dhf = "http://marklogic.com/dhf"
   at "/com.marklogic.hub/dhf.xqy";
 
-let $context := dhf:headers-context()
+let $content := <content/>
+let $context := dhf:headers-context($content)
 let $result := dhf:run($context, function() {
   return 1
 })
@@ -360,8 +370,12 @@ return
 Creates a context for a triples plugin. This is a convenience method for [Context](#context) and merely uses the label "triples".
 
 ```xquery
-declare function dhf:triples-context() as json:object
+declare function dhf:triples-context($content, $headers) as json:object
 ```
+
+#### Parameters
+- **content** - the output from the content plugin
+- **headers** - the output from the headers plugin
 
 #### Returns
 A context object for use in [the Run function](#run). This context object contains the label "triples"
@@ -371,7 +385,9 @@ A context object for use in [the Run function](#run). This context object contai
 ```javascript
 const dhf = require('/com.marklogic.hub/dhf.xqy');
 
-var context = dhf.triplesContext();
+var content = {};
+var headers = {};
+var context = dhf.triplesContext(content, headers);
 var result = dhf.run(context, function() {
   return 1;
 });
@@ -382,12 +398,50 @@ var result = dhf.run(context, function() {
 import module namespace dhf = "http://marklogic.com/dhf"
   at "/com.marklogic.hub/dhf.xqy";
 
-let $context := dhf:triples-context()
+let $content = <content/>
+let $headers = ()
+let $context := dhf:triples-context($content, $headers)
 let $result := dhf:run($context, function() {
   return 1
 })
 return
   $result
+```
+
+---
+
+### Writer Context
+
+Creates a context for a writer plugin. This is a convenience method for [Context](#context) and merely uses the label "writer".
+
+```xquery
+declare function dhf:writer-context($envelope) as json:object
+```
+
+#### Parameters
+- **envelope** - the envelope you constructed
+
+#### Returns
+A context object for use in [the Log Trace function](#log-trace). This context object contains the label "writer"
+
+#### Usage
+**Javascript:**
+```javascript
+const dhf = require('/com.marklogic.hub/dhf.xqy');
+
+var envelope = {};
+dhf.logTrace(dhf.writerContext(envelope));
+```
+
+**XQuery:**
+```xquery
+import module namespace dhf = "http://marklogic.com/dhf"
+  at "/com.marklogic.hub/dhf.xqy";
+
+let $envelope := <envelope/>
+let $_ := dhf:log-trace(dhf:writer-context($envelope))
+return
+  $envelope
 ```
 
 ---
@@ -434,4 +488,39 @@ let $result := dhf:run($context, function() {
 })
 return
   $result
+```
+
+---
+
+### Log Trace
+Logs a trace, but only if tracing is enabled.
+
+```xquery
+declare function dhf:log-trace($context as json:object)
+ ```
+
+#### Parameters
+ - **context** - the context
+
+#### Returns
+ Nothing
+
+#### Usage
+**Javascript:**
+```javascript
+const dhf = require('/com.marklogic.hub/dhf.xqy');
+
+var envelope = {};
+dhf.logTrace(dhf.writerContext(envelope));
+```
+
+**XQuery:**
+```xquery
+import module namespace dhf = "http://marklogic.com/dhf"
+  at "/com.marklogic.hub/dhf.xqy";
+
+let $envelope := <envelope/>
+let $_ := dhf:log-trace(dhf:writer-context($envelope))
+return
+  $envelope
 ```
