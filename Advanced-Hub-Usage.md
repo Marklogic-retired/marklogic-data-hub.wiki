@@ -92,9 +92,46 @@ There are several ways to run Input flows.
 ## 1. Use the MarkLogic Data Hub Jar
   In your Java application you can include the jar as a dependency. Then you can invoke a flow using the FlowManager class.
   ```java
-    /* TODO: make this example complete */
-    FlowManager flowManager = new FlowManager();
-    flowManager.runFlow()
+    import com.marklogic.hub.flow.FlowRunner;
+    import com.marklogic.hub.HubConfig;
+    import com.marklogic.hub.FlowRunner;
+    import com.marklogic.hub.Flow;
+    import com.marklogic.hub.FlowType;
+    import com.marklogic.client.datamovement.JobTicket;
+
+    public class MyApp {
+        public static void main(String[] args) {
+            // get a hub config
+            HubConfig dataHubConfig = HubConfig.hubFromEnvironment("/path/to/your/project", "local");
+
+            // get a flow manager
+            FlowManager flowManager = new FlowManager(dataHubConfig);
+
+            // retrieve the flow you wish to run
+            Flow harmonizeFlow = flowManager.getFlow("my entity name", "my flow name", FlowType.HARMONIZE);
+
+            // build the flow runner
+            FlowRunner flowRunner = flowManager.newFlowRunner()
+                .withFlow(harmonizeFlow)
+                .withBatchSize(10)
+                .withThreadCount(4)
+                .withOptions(options)
+                .withSourceClient(srcClient)
+                .withDestinationDatabase(destDb)
+                .onItemComplete((String jobId, String itemId) -> {
+                  // do something with this completed item
+                })
+                .onItemFailed((String jobId, String itemId) -> {
+                  // do something with this failed item
+                });
+
+            // run the flow
+            JobTicket jobTicket = flowRunner.run();
+
+            // optionally wait for the flow to finish running
+            flowRunner.awaitCompletion();
+        }
+    }
   ```
 
 ## 2. Use Gradle. The ml-data-hub gradle plugin lets you do Hub stuff from the gradle command line. To run a flow:
@@ -102,22 +139,18 @@ There are several ways to run Input flows.
     gradle hubRunFlow -PentityName=yourEntityName -PflowName=yourFlowName -PflowType=harmonize
   ```
 
-## 3. REST Only. You can also invoke a Harmonize flow via the flow Rest extension. The caveat here is that you will not be able to run the collector. You can only run the other plugins. The reason for this is that Java invokes the collector. It then parallelizes the results and calls flow Rest extension with batches of ids.
+## 3. REST Only. You can also invoke a **Harmonize** flow via the flow Rest extension. The caveat here is that you will not be able to run the collector. You can only run the other plugins. The reason for this is that Java invokes the collector. It then parallelizes the results and calls flow Rest extension with batches of ids.
 
-First, you need the Flow XML. Get it Here:
-```
-GET /v1/resources/flow?rs:entity-name=EntityName&rs:flow-name=FlowName&rs:flow-type=harmonize
-```
-
-Then you can POST the Flow XML to the same endpoint with an identifier and job id.
+You can send a POST Http Request to invoke a Harmonize flow with a given list of identifiers.
 
 ```
-POST /v1/resources/flow?rs:identifier=someIdentifier&rs:job-id=SomeJobID
+POST /v1/resources/flow?rs:identifiers=someIdentifier&rs:entity-name=EntityName&rs:flow-name=FlowName&rs:flow-type=harmonize&rs:target-database=Documents&rs:options={"some":"json"}&rs:job-id=SomeJobID
 ```
-
 
 The parameters are:
-- rs:identifier (the identifier of the document(s) to operate on. could
-- rs:job-id (a job id. any string is legit)
-- rs:target-database (the name of the target database)
-- rs:options (a json object with key/value pairs)
+- **rs:identifiers** - the identifier of the document(s) to operate on. Pass this parameter multiple times for > 1 identifier.
+- **rs:entity-name** - the name of the entity the flow belongs to
+- **rs:flow-name** - the name of the flow
+- **rs:target-database** - the name of the target database
+- **rs:options** - a json object with key/value pairs
+- **rs:job-id** - a job id. any string is legit
