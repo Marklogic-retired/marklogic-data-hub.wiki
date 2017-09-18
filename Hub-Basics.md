@@ -13,3 +13,5 @@ Check out the links below for more information about the Data Hub Framework.
 [[Hub Components]]
 
 [[Gradle Tasks]] - A list of all the Data Hub Framework's gradle tasks
+
+[[dhf-lib]] - Documentation for the dhf.xqy library that provides functions to plugins
