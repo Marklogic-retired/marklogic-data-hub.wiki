@@ -62,34 +62,61 @@ Read the [wiki page on customizing forest data paths](https://github.com/marklog
 
 There are several ways to run Input flows.
 
-1. [MLCP](https://docs.marklogic.com/guide/ingestion/content-pump) - The key to invoking the Input flow is to use the Hub's input transform. The Quickstart UI generates the appropriate command line for you. The important options needed to run the transform are:
-  ```
-  -transform_module "/com.marklogic.hub/mlcp-flow-transform.xqy"
-  -transform_namespace "http://marklogic.com/data-hub/mlcp-flow-transform"
-  -transform_param "entity=YourEntityName,flow=YourFlowName,jobId=someString"
-  ```
+### 1. [MLCP (MarkLogic Content Pump)](https://docs.marklogic.com/guide/ingestion/content-pump)
 
-2. Via the [MarkLogic REST API](https://docs.marklogic.com/REST/PUT/v1/documents) - Like with MLCP you must specify the appropriate transform for the Input Flow to be executed. A sample Curl statement might look like:
-  ```
-  curl --anyauth --user user:password -T ./my-content -i \
-    -H "Content-type: application/xml" \
-    http://localhost:8010/v1/documents?uri=/shakespeare/plays/a_and_c.xml&transform=run-flow&trans:entity=YourEntityName&trans:flow=YourFlowName&trans:job-id=someString
-  ```
+The key to invoking the Input flow is to use the Hub's input transform. The Quickstart UI generates the appropriate command line for you. The important options needed to run the transform are:
 
-3. Via the [MarkLogic Java Client API](https://developer.marklogic.com/products/java). You must specify the appropriate transform for the flow to be run:
-  ```java
-  String doc = "<a/>";
-  GenericDocumentManager docMgr = databaseClient().newDocumentManager();
-  ServerTransform runFlow = new ServerTransform("run-flow");
-  runFlow.addParameter("entity", entityName);
-  runFlow.addParameter("flow", flowName);
-  runFlow.addParameter("job-id", someString);
-  docMgr.write(uri, new StringHandle(doc), runFlow);
-  ```
+```
+/path/to/mlcp import \
+
+... \
+
+-transform_module "/com.marklogic.hub/mlcp-flow-transform.xqy"
+-transform_namespace "http://marklogic.com/data-hub/mlcp-flow-transform"
+-transform_param "entity-name=YourEntityName,flow-name=YourFlowName,job-id=someString"
+```
+
+All of the parameters should be stuffed into the transform_param option as a comma-delimited list.
+
+##### The parameters are:
+ - **entity-name** - the name of the entity the flow belongs to
+ - **flow-name** - the name of the flow
+ - **job-id** - a job id. any string is legit
+
+### 2. Via the [MarkLogic REST API](https://docs.marklogic.com/REST/PUT/v1/documents)
+
+Like with MLCP you must specify the appropriate transform for the Input Flow to be executed. A sample Curl statement might look like:
+
+```
+curl --anyauth --user user:password -T ./my-content -i \
+  -H "Content-type: application/xml" \
+  http://localhost:8010/v1/documents?uri=/shakespeare/plays/a_and_c.xml&transform=run-flow&trans:entity=YourEntityName&trans:flow=YourFlowName&trans:options={"your":"options"}&trans:job-id=someString
+```
+
+##### The parameters are:
+- **trans:entity-name** - the name of the entity the flow belongs to
+- **trans:flow-name** - the name of the flow
+- **trans:options** - a json object with key/value pairs
+- **trans:job-id** - a job id. any string is legit
+
+
+### 3. Via the [MarkLogic Java Client API](https://developer.marklogic.com/products/java).
+
+You must specify the appropriate transform for the flow to be run:
+
+```java
+String doc = "<a/>";
+GenericDocumentManager docMgr = databaseClient().newDocumentManager();
+ServerTransform runFlow = new ServerTransform("run-flow");
+runFlow.addParameter("entity-name", entityName);
+runFlow.addParameter("flow-name", flowName);
+runFlow.addParameter("job-id", someString);
+docMgr.write(uri, new StringHandle(doc), runFlow);
+```
 
 # Running Harmonize Flows
 
-## 1. Use the MarkLogic Data Hub Jar
+### 1. Use the MarkLogic Data Hub Jar
   In your Java application you can include the jar as a dependency. Then you can invoke a flow using the FlowManager class.
   ```java
     import com.marklogic.hub.flow.FlowRunner;
@@ -134,7 +161,10 @@ There are several ways to run Input flows.
     }
   ```
 
-## 2. Use Gradle. The ml-data-hub gradle plugin lets you do Hub stuff from the gradle command line. To run a flow:
+### 2. Use Gradle
+
+The ml-data-hub gradle plugin lets you do Hub stuff from the gradle command line. To run a flow:
+
 ```bash
 gradle hubRunFlow \
   -PentityName=yourentityname \
@@ -148,15 +178,17 @@ gradle hubRunFlow \
 
 See [The Gradle Task Docs](https://github.com/marklogic-community/marklogic-data-hub/wiki/Gradle-Tasks#hubrunflow) for more details about the parameter.
 
-## 3. REST Only. You can also invoke a **Harmonize** flow via the flow Rest extension. The caveat here is that you will not be able to run the collector. You can only run the other plugins. The reason for this is that Java invokes the collector. It then parallelizes the results and calls flow Rest extension with batches of ids.
+### 3. REST Only
+
+You can also invoke a **Harmonize** flow via the flow Rest extension. The caveat here is that you will not be able to run the collector. You can only run the other plugins. The reason for this is that Java invokes the collector. It then parallelizes the results and calls flow Rest extension with batches of ids.
 
 You can send a POST Http Request to invoke a Harmonize flow with a given list of identifiers.
 
 ```
-POST /v1/resources/flow?rs:identifiers=someIdentifier&rs:entity-name=EntityName&rs:flow-name=FlowName&rs:flow-type=harmonize&rs:target-database=Documents&rs:options={"some":"json"}&rs:job-id=SomeJobID
+POST /v1/resources/flow?rs:identifiers=someIdentifier&rs:entity-name=EntityName&rs:flow-name=FlowName&rs:target-database=Documents&rs:options={"some":"json"}&rs:job-id=SomeJobID
 ```
 
-The parameters are:
+##### The parameters are:
 - **rs:identifiers** - the identifier of the document(s) to operate on. Pass this parameter multiple times for > 1 identifier.
 - **rs:entity-name** - the name of the entity the flow belongs to
 - **rs:flow-name** - the name of the flow
