@@ -17,12 +17,22 @@ This page describes the Directory Structure for a Data Hub Framework Project.
          |- employee
             |- input
                |- inputflow 1
+                  |- content.(sjs|xqy)
+                  |- headers.(sjs|xqy)
+                  |- main.(sjs|xqy)
+                  |- triples.(sjs|xqy)
                |- inputflow 2
                |- ...
                |- inputflow N
                |- REST
             |- harmonize
                |- harmonizeflow 1
+                  |- collector.(sjs|xqy)
+                  |- content.(sjs|xqy)
+                  |- headers.(sjs|xqy)
+                  |- main.(sjs|xqy)
+                  |- triples.(sjs|xqy)
+                  |- writer.(sjs|xqy)
                |- ...
                |- harmonizeflow N
                |- REST
@@ -88,16 +98,19 @@ The only caveat is that the **entities** folder is reserved for Hub use and is t
 This folder contains your entity definitions. An Entity is a domain object like Employee or SalesOrder. This folder contains two subfolders: **input** and **harmonize**. The Data Hub Framework has custom logic to handle the deploy of this folder to MarkLogic. 
 
 ### plugins/entities/input
-The input subfolder contains all of the input flows for a given entity. Input flows are responsible for creating an XML or JSON envelope during content ingest. This folder contains one subfolder for each part of the envelope: content, headers, and triples. You may also optionally include a REST folder which contains custom MarkLogic REST extensions that are related to this input flow.
+The input subfolder contains all of the input flows for a given entity. Input flows are responsible for creating an XML or JSON envelope during content ingest. This folder contains one server side modules for each part of the envelope: content, headers, and triples. You may also optionally include a REST folder which contains custom MarkLogic REST extensions that are related to this input flow.
 
-#### plugins/entities/input/content
-This subfolder contains server side modules (XQuery or Javascript) responsible for creating the content section of your envelope.
+#### plugins/entities/input/content.(sjs|xqy)
+The server side module (XQuery or Javascript) responsible for creating the content section of your envelope.
 
-#### plugins/entities/input/headers
-This subfolder contains server side modules (XQuery or Javascript) responsible for creating the headers section of your envelope.
+#### plugins/entities/input/headers.(sjs|xqy)
+The server side module (XQuery or Javascript) responsible for creating the headers section of your envelope.
 
-#### plugins/entities/input/triples
-This subfolder contains server side modules (XQuery or Javascript) responsible for creating the triples section of your envelope.
+#### plugins/entities/input/main.(sjs|xqy)
+The server side module (XQuery or Javascript) responsible for orchestrating your plugins.
+
+#### plugins/entities/input/triples.(sjs|xqy)
+The server side module (XQuery or Javascript) responsible for creating the triples section of your envelope.
 
 #### plugins/entities/input/REST
 This optional subfolder contains server side modules (XQuery or Javascript) and option definitions (XML or JSON) for MarkLogic's REST API.
@@ -121,22 +134,25 @@ This folder contains REST transform modules (XQuery or Javascript). See the [Mar
 This folder contains REST extension modules (XQuery or Javascript). See the [MarkLogic REST API Docs](https://docs.marklogic.com/guide/rest-dev/extensions) for details. Once deployed, these options are available on the STAGING server.
 
 ### plugins/entities/harmonize
-The harmonizer subfolder contains all of the harmonize flows for a given entity. Harmonize flows are responsible for creating an XML or JSON envelope during content harmonization. This folder contains one subfolder for each part of the envelope: content, headers, and triples. It also contains a **collector** and **writer** folder as described below. You may also optionally include a REST folder which contains custom MarkLogic REST extensions that are related to this input flow.
+The harmonizer subfolder contains all of the harmonize flows for a given entity. Harmonize flows are responsible for creating an XML or JSON envelope during content harmonization. This folder contains one server side module for each part of the envelope: content, headers, and triples. It also contains **collector** and **writer** modules as described below. You may also optionally include a REST folder which contains custom MarkLogic REST extensions that are related to this input flow.
 
-#### plugins/entities/harmonize/collector
-This subfolder contains server side modules (XQuery or Javascript) responsible for returning a list of things to harmonize. Harmonization is a batch process that operates on one or more items. The returned items should be an array of strings. Each string can have any meaning you like: uri, identifier, sequence number, etc.
+#### plugins/entities/harmonize/collector.(sjs|xqy)
+The server side module (XQuery or Javascript) responsible for returning a list of things to harmonize. Harmonization is a batch process that operates on one or more items. The returned items should be an array of strings. Each string can have any meaning you like: uri, identifier, sequence number, etc.
 
-#### plugins/entities/harmonize/content
-This subfolder contains server side modules (XQuery or Javascript) responsible for creating the content section of your envelope.
+#### plugins/entities/harmonize/content.(sjs|xqy)
+The server side module (XQuery or Javascript) responsible for creating the content section of your envelope.
 
-#### plugins/entities/harmonize/headers
-This subfolder contains server side modules (XQuery or Javascript) responsible for creating the headers section of your envelope.
+#### plugins/entities/harmonize/headers.(sjs|xqy)
+The server side module (XQuery or Javascript) responsible for creating the headers section of your envelope.
 
-#### plugins/entities/harmonize/triples
-This subfolder contains server side modules (XQuery or Javascript) responsible for creating the triples section of your envelope.
+#### plugins/entities/input/main.(sjs|xqy)
+The server side module (XQuery or Javascript) responsible for orchestrating your plugins.
 
-#### plugins/entities/harmonize/writer
-This subfolder contains server side modules (XQuery or Javascript) responsible for persisting your envelope into MarkLogic.
+#### plugins/entities/harmonize/triples.(sjs|xqy)
+The server side module (XQuery or Javascript) responsible for creating the triples section of your envelope.
+
+#### plugins/entities/harmonize/writer.(sjs|xqy)
+The server side module (XQuery or Javascript) responsible for persisting your envelope into MarkLogic.
 
 #### plugins/entities/harmonize/REST
 This optional subfolder contains server side modules (XQuery or Javascript) and option definitions (XML or JSON) for MarkLogic's REST API.
