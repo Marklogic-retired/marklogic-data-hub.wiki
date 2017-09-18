@@ -97,7 +97,7 @@ gradle hubRunFlow \
 
 ### Parameters
 #### Required
-entityName, flowName, flowType
+entityName, flowName
 #### Optional
 - **batchSize** - the number of items to include in a batch.
 - **threadCount** - the number of threads to run
@@ -119,7 +119,6 @@ Simply prefix your keys with dhf:
 gradle hubRunFlow \
   -PentityName=yourentityname \
   -PflowName=yourflowname \
-  -PflowType=harmonize \
   -Pdhf.myKey=myValue \
   -Pdhf.myOtherKey=myOtherValue
 ```
