@@ -66,14 +66,14 @@ There are several ways to run Input flows.
   ```
   -transform_module "/com.marklogic.hub/mlcp-flow-transform.xqy"
   -transform_namespace "http://marklogic.com/data-hub/mlcp-flow-transform"
-  -transform_param "entity=YourEntityName,flow=YourFlowName,flowType=input,jobId=someString"
+  -transform_param "entity=YourEntityName,flow=YourFlowName,jobId=someString"
   ```
 
 2. Via the [MarkLogic REST API](https://docs.marklogic.com/REST/PUT/v1/documents) - Like with MLCP you must specify the appropriate transform for the Input Flow to be executed. A sample Curl statement might look like:
   ```
   curl --anyauth --user user:password -T ./my-content -i \
     -H "Content-type: application/xml" \
-    http://localhost:8010/v1/documents?uri=/shakespeare/plays/a_and_c.xml&transform=run-flow&trans:entity=YourEntityName&trans:flow=YourFlowName&trans:flowType=input&trans:job-id=someString
+    http://localhost:8010/v1/documents?uri=/shakespeare/plays/a_and_c.xml&transform=run-flow&trans:entity=YourEntityName&trans:flow=YourFlowName&trans:job-id=someString
   ```
 
 3. Via the [MarkLogic Java Client API](https://developer.marklogic.com/products/java). You must specify the appropriate transform for the flow to be run:
