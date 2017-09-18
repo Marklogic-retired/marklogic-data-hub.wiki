@@ -88,7 +88,6 @@ Run a flow
 gradle hubRunFlow \
   -PentityName=yourentityname \
   -PflowName=yourflowname \
-  -PflowType=(input|harmonize) \
   -PbatchSize=100 \
   -PthreadCount=4 \
   -PsourceDB=data-hub-STAGING\
