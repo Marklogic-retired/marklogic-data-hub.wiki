@@ -135,9 +135,18 @@ There are several ways to run Input flows.
   ```
 
 ## 2. Use Gradle. The ml-data-hub gradle plugin lets you do Hub stuff from the gradle command line. To run a flow:
-  ```bash
-    gradle hubRunFlow -PentityName=yourEntityName -PflowName=yourFlowName -PflowType=harmonize
-  ```
+```bash
+gradle hubRunFlow \
+  -PentityName=yourentityname \
+  -PflowName=yourflowname \
+  -PbatchSize=100 \
+  -PthreadCount=4 \
+  -PsourceDB=data-hub-STAGING\
+  -PdestDB=data-hub-FINAL \
+  -PshowOptions=(true|false)
+```
+
+See [The Gradle Task Docs](https://github.com/marklogic-community/marklogic-data-hub/wiki/Gradle-Tasks#hubrunflow) for more details about the parameter.
 
 ## 3. REST Only. You can also invoke a **Harmonize** flow via the flow Rest extension. The caveat here is that you will not be able to run the collector. You can only run the other plugins. The reason for this is that Java invokes the collector. It then parallelizes the results and calls flow Rest extension with batches of ids.
 
