@@ -76,6 +76,23 @@ The key to invoking the Input flow is to use the Hub's input transform. The Quic
 -transform_param "entity-name=YourEntityName,flow-name=YourFlowName,job-id=someString"
 ```
 
+#### A note about spaces in Flow Names
+
+MLCP does not allow spaces in the command line options for **-output_collections** and **-transform_param**. Prior to Data Hub Framework 2.0.0 there is no way to run a flow with a space in the name from a standalone MLCP..oopsie.
+
+Since 2.0.0 you can url encode the name and it will run.
+
+Say I want to run "My Awesome Flow"
+```
+/path/to/mlcp import \
+
+... \
+
+-transform_module "/com.marklogic.hub/mlcp-flow-transform.xqy"
+-transform_namespace "http://marklogic.com/data-hub/mlcp-flow-transform"
+-transform_param "entity-name=YourEntityName,flow-name=My%20Awesome%20Flow,job-id=someString"
+```
+
 All of the parameters should be stuffed into the transform_param option as a comma-delimited list.
 
 ##### The parameters are:
