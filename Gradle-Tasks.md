@@ -1,4 +1,10 @@
 # MarkLogic Data Hub Setup tasks
+## hubUpdate
+Update your DHF instance from a previous version. Run this after you update your build.gradle to point to a newer ml-data-hub plugin.
+```
+gradle hubUpdate
+```
+
 ## hubEnableDebugging
 Enable Extra Debugging within the Data Hub Framework
 ```
