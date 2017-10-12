@@ -8,7 +8,7 @@ If you are using gradle to manage your Java Project you can include a dependency
 
 ```groovy
 dependencies {
-   compile 'com.marklogic:marklogic-data-hub:2.0.0-rc.2'
+   compile 'com.marklogic:marklogic-data-hub:2.0.0'
 }
 ```
 
@@ -18,7 +18,7 @@ dependencies {
 <dependency>
   <groupId>com.marklogic</groupId>
   <artifactId>marklogic-data-hub</artifactId>
-  <version>2.0.0-rc.2</version>
+  <version>2.0.0</version>
   <type>pom</type>
 </dependency>
 ```
@@ -26,7 +26,7 @@ dependencies {
 **Ivy**
 
 ```xml
-<dependency org='com.marklogic' name='marklogic-data-hub' rev='2.0.0-rc.2'>
+<dependency org='com.marklogic' name='marklogic-data-hub' rev='2.0.0'>
   <artifact name='$AID' ext='pom'></artifact>
 </dependency>
 ```
