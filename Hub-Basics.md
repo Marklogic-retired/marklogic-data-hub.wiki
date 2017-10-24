@@ -14,4 +14,6 @@ Check out the links below for more information about the Data Hub Framework.
 
 [[Gradle Tasks]] - A list of all the Data Hub Framework's gradle tasks
 
+[[Flow Tracing]] - Turning on and off Flow Tracing; viewing Flow Tracing event
+
 [[dhf-lib]] - Documentation for the dhf.xqy library that provides functions to plugins
