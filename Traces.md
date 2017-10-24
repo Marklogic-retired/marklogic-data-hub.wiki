@@ -21,6 +21,25 @@ You can view Trace events with Quick Start.
 
 From the main Quick Start Dashboard, select Traces.
 
+(insert DisplayingTracingInQuickstartScreen1.png)
+
+This will show a list of all events currently in the database.
+
+(insert DisplayingTracingInQuickstartScreen2.png)
+
+Selecting a single trace event will display the detailed flow.
+
+(insert DisplayingSingleTraceInQuickstart.png)
+
 
 ## Viewing with Trace Viewer
 You can also view Trace events with a Trace Viewer provided in the application server associated with the TRACING database (by default installed on port 8012).
+
+Navigate your browser to the port running the Traces app server, by default on port 8012. You will be presented with the dedicated Trace Viewer.
+
+(insert DisplayingTracingInDedicatedApp.png)
+
+Selecing a single tracing event will display the detailed flow.
+
+(insert DisplayingSingleTraceInDedicatedApp.png) 
+
