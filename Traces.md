@@ -15,9 +15,9 @@ All trace events are stored to a separate database created when you initialized 
 # Viewing Traces
 
 
-##Viewing with Quickstart
+## Viewing with Quickstart
 You can view Trace events with Quickstart.
 
 
-##Viewing with Trace Viewer
+## Viewing with Trace Viewer
 You can also view Trace events with a Trace Viewer provided in the application server associated with the TRACING database (by default installed on port 8012).
