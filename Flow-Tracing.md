@@ -40,7 +40,7 @@ You can also view Flow Tracing events with a Trace Viewer provided in the applic
 
 Navigate your browser to the port running the `TRACES` app server, by default on port 8012. You will be presented with the dedicated Trace Viewer application.
 
-(insert DisplayingTracingInDedicatedApp.png)
+![](marklogic-data-hub/images/screenshots/flow-tracing/DisplayingSingleTraceInDedicatedApp.png)
 
 Selecting a single tracing event will display the detailed flow.
 
