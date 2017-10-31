@@ -3,7 +3,7 @@ The easiest way to provide authentication information to the gradle plugin is to
 If you prefer not to store passwords in plain text in a configuration file you can pass the properties to the command line with the -P flag.
 
 ```bash
-gradle someTask -PmlUsername=admin -PmlUsername=admin
+gradle someTask -PmlUsername=admin -PmlPassword=admin
 ```
 
 See this issue for more details
