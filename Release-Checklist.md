@@ -10,6 +10,8 @@ This is a checklist for creating a new DHF release
 
 ### 3. Update ChangeLog. I use a tool called [github_changelog_generator](https://skywinder.github.io/github-changelog-generator/)
 
+First close any github tickets you want the tool to add to the changelog.
+
 ```bash
 github_changelog_generator
 ```
@@ -38,6 +40,14 @@ git commit -m "prepping release 2.0.0-rc.1
  - paste in the latest changes from Changelog
 
 ### 9. Push DHF jar to Bintray
+First you need an API Key. Get one here: https://bintray.com/profile/edit. Click on API key.  
+Then put the API Key into your `$hub-src-dir/marklogic-data-hub/gradle-local.properties`
+
+```properties
+bintrayUser=yourusername
+bintrayApiKey=yourkeyhere
+```
+
 ```bash
 gradle bintrayUpload
 ```
@@ -46,7 +56,16 @@ gradle bintrayUpload
 https://bintray.com/paxtonhare/maven/marklogic-data-hub
 
 ### 11. Push Gradle Plugin to cloud
+You need to setup logins and keys for this too: https://plugins.gradle.org/docs/submit
+
+I put my keys in `~/.gradle/gradle.properties`
+```properties
+gradle.publish.key=yourkey
+gradle.publish.secret=yoursecret
 ```
+
+Now publish it.
+```bash
 cd ml-data-hub-plugin
 gradle publishplugins
 ```
