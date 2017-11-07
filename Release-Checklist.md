@@ -12,8 +12,9 @@ This is a checklist for creating a new DHF release
 
 First close any github tickets you want the tool to add to the changelog.
 
+Make sure to do the future-release with the version you are going to release.
 ```bash
-github_changelog_generator
+github_changelog_generator --future-release v2.0.1 --token yourgithubtokengoeshere
 ```
 
 You should give it a github token so that it can work the best: https://github.com/settings/tokens
