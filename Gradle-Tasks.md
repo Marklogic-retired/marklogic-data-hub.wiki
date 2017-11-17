@@ -89,7 +89,7 @@ dataFormat
 
 # MarkLogic Data Hub Flow Management tasks
 ## hubRunFlow
-Run a flow
+Run a harmonization flow
 ```
 gradle hubRunFlow \
   -PentityName=yourentityname \
