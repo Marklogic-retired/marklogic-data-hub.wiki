@@ -7,7 +7,7 @@ Initialize the git flow plugin. Use the default options.
 
 Tell git flow to set up a release branch. 
 
-`git flow release start 2.0.0-rc.1`
+`git flow release start 2.0.2`
 
 ### 2. Update the version number in any relevant file
   - $dir/gradle.properties
@@ -56,7 +56,7 @@ Smoke test it. Run the war file and get as far as logging in. This helps verify 
 
 ### 9. Edit the Release on https://github.com/marklogic-community/marklogic-data-hub/releases
  - edit the newly added release.
- - set the Release Title to the version number "2.0.0-rc.1"
+ - set the Release Title to the version number "2.0.2"
  - upload the quickstart war file.
  - paste in the latest changes from Changelog
 
