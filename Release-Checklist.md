@@ -1,48 +1,68 @@
-This is a checklist for creating a new DHF release
+This is a checklist for creating a new DHF release. Make a fresh clone of the repo to use with these steps. 
 
 ### 1. Create a git flow release:
+Initialize the git flow plugin. Use the default options. 
+
+`git flow init`
+
+Tell git flow to set up a release branch. 
+
 `git flow release start 2.0.0-rc.1`
 
 ### 2. Update the version number in any relevant file
   - $dir/gradle.properties
   - $dir/README
-  - I generally grep for every occurrence of the previous version then update them. You can safely ignore CHANGELOG
+  - $dir/examples/*
+  - I generally grep for every occurrence of the previous version then update them. You can safely ignore CHANGELOG and quick-start/src/main/ui/app/codemirror/**
 
 ### 3. Update ChangeLog. I use a tool called [github_changelog_generator](https://skywinder.github.io/github-changelog-generator/)
 
 First close any github tickets you want the tool to add to the changelog.
 
-Make sure to do the future-release with the version you are going to release.
+Make sure to do the future-release with the version you are going to release. 
 ```bash
-github_changelog_generator --future-release v2.0.1 --token yourgithubtokengoeshere
+github_changelog_generator --future-release v2.0.2 --token yourgithubtokengoeshere
 ```
 
-You should give it a github token so that it can work the best: https://github.com/settings/tokens
+You should give it a github token so that it can work the best: https://github.com/settings/tokens. Your token needs to have "notifications" checked. 
 
 ### 4. Run the tests
-`docker-compose run marklogic`
+`docker-compose run marklogic` or `./gradlew test`
 
 ### 5. Checkin your changes
+
+If necessary, remove `marklogic-data-hub/ye-olde-project/` and `quick-start/ye-olde-project` before checking in. 
+
 ```bash
 git add .
-git commit -m "prepping release 2.0.0-rc.1
+git commit -m "prepping release 2.0.2"
 ```
 
 ### 6. Finish the git flow release
-`git flow release finish 2.0.0-rc.1`
+`git flow release finish 2.0.2`
 
 ### 7. Push all changes/tags
-`git push origin 2.0-develop 2.0-master --tags`
+`git push origin develop master --tags`
 
-### 8. Edit the Release on https://github.com/marklogic-community/marklogic-data-hub/releases
+### 8. Build & test WAR file
+
+Build it
+
+`gradle build -x test`
+
+Smoke test it. Run the war file and get as far as logging in. This helps verify that the expected files made it into the build. 
+
+`java -jar quick-start/build/libs/quick-start-{version}.war`
+
+### 9. Edit the Release on https://github.com/marklogic-community/marklogic-data-hub/releases
  - edit the newly added release.
  - set the Release Title to the version number "2.0.0-rc.1"
  - upload the quickstart war file.
  - paste in the latest changes from Changelog
 
-### 9. Push DHF jar to Bintray
+### 10. Push DHF jar to Bintray
 First you need an API Key. Get one here: https://bintray.com/profile/edit. Click on API key.  
-Then put the API Key into your `$hub-src-dir/marklogic-data-hub/gradle-local.properties`
+Then put the API Key into your `~/.gradle/gradle.properties`
 
 ```properties
 bintrayUser=yourusername
@@ -50,13 +70,15 @@ bintrayApiKey=yourkeyhere
 ```
 
 ```bash
+cd marklogic-data-hub
 gradle bintrayUpload
+cd ..
 ```
 
-### 10. Login to bintray and publish the uploaded release
+### 11. Login to bintray and publish the uploaded release
 https://bintray.com/paxtonhare/maven/marklogic-data-hub
 
-### 11. Push Gradle Plugin to cloud
+### 12. Push Gradle Plugin to cloud
 You need to setup logins and keys for this too: https://plugins.gradle.org/docs/submit
 
 I put my keys in `~/.gradle/gradle.properties`
@@ -71,9 +93,9 @@ cd ml-data-hub-plugin
 gradle publishplugins
 ```
 
-### 12. email to relevant mailing lists
+### 13. email to relevant mailing lists
 
-### 13. tweet
+### 14. tweet
 Make sure to mention #MarkLogic. Also point to the release page.
 
-### 14. rejoice
+### 15. rejoice
