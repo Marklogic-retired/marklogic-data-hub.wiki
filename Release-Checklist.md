@@ -55,6 +55,7 @@ Smoke test it. Run the war file and get as far as logging in. This helps verify 
 `java -jar quick-start/build/libs/quick-start-{version}.war`
 
 ### 9. Edit the Release on https://github.com/marklogic-community/marklogic-data-hub/releases
+ - click on the "Draft a new release" button
  - edit the newly added release.
  - set the Release Title to the version number "2.0.2"
  - upload the quickstart war file.
