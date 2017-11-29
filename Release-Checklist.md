@@ -94,9 +94,19 @@ cd ml-data-hub-plugin
 gradle publishplugins
 ```
 
-### 13. email to relevant mailing lists
+### 13. Test the cloud plugin
+Easiest way is to go to the examples/barebones folder.
 
-### 14. tweet
+Then run:
+```bash
+gradle hubinit
+gradle mlDeploy
+etc...
+```
+
+### 14. email to relevant mailing lists
+
+### 15. tweet
 Make sure to mention #MarkLogic. Also point to the release page.
 
-### 15. rejoice
+### 16. rejoice
