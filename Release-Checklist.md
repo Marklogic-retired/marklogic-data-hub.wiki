@@ -41,6 +41,8 @@ git commit -m "prepping release 2.0.2"
 ### 6. Finish the git flow release
 `git flow release finish 2.0.2`
 
+Make sure to tag the release a v2.0.2. The v prefix is important.
+
 ### 7. Push all changes/tags
 `git push origin develop master --tags`
 
@@ -57,7 +59,7 @@ Smoke test it. Run the war file and get as far as logging in. This helps verify 
 ### 9. Edit the Release on https://github.com/marklogic-community/marklogic-data-hub/releases
  - click on the "Draft a new release" button
  - edit the newly added release.
- - set the Release Title to the version number "2.0.2"
+ - set the Release Title to the version number "v2.0.2" <- don't forget the v prefix
  - upload the quickstart war file.
  - paste in the latest changes from Changelog
 
