@@ -64,7 +64,8 @@ Smoke test it. Run the war file and get as far as logging in. This helps verify 
  - paste in the latest changes from Changelog
 
 ### 10. Push DHF jar to Bintray
-First you need an API Key. Get one here: https://bintray.com/profile/edit. Click on API key.  
+You will need a bintray account. Your account should be a member of the marklogic-community team.
+In order to publish you need an API Key. Get one here: https://bintray.com/profile/edit. Click on API key.  
 Then put the API Key into your `~/.gradle/gradle.properties`
 
 ```properties
@@ -82,9 +83,9 @@ cd ..
 https://bintray.com/paxtonhare/maven/marklogic-data-hub
 
 ### 12. Push Gradle Plugin to cloud
-You need to setup logins and keys for this too: https://plugins.gradle.org/docs/submit
+We use a shared marklogic account for this. You must get the api keys for the marklogic account. Contact the labs team for info on the account. 
 
-I put my keys in `~/.gradle/gradle.properties`
+Once you have the keys, put them in `~/.gradle/gradle.properties`
 ```properties
 gradle.publish.key=yourkey
 gradle.publish.secret=yoursecret
