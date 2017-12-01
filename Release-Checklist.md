@@ -5,6 +5,9 @@ Initialize the git flow plugin. Use the default options.
 
 `git flow init`
 
+make sure you specify:
+Version tag prefix? []  <= type v
+
 Tell git flow to set up a release branch. 
 
 `git flow release start 2.0.2`
