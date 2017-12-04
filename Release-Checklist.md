@@ -10,7 +10,7 @@ Version tag prefix? []  <= type v
 
 Tell git flow to set up a release branch. 
 
-`git flow release start 2.0.2`
+`git flow release start 2.0.3`
 
 ### 2. Update the version number in any relevant file
   - $dir/gradle.properties
@@ -24,49 +24,20 @@ First close any github tickets you want the tool to add to the changelog.
 
 Make sure to do the future-release with the version you are going to release. 
 ```bash
-github_changelog_generator --future-release v2.0.2 --token yourgithubtokengoeshere
+github_changelog_generator --future-release v2.0.3 --token yourgithubtokengoeshere
 ```
 
 You should give it a github token so that it can work the best: https://github.com/settings/tokens. Your token needs to have "notifications" checked. 
 
 ### 4. Run the tests
-`docker-compose run marklogic` or `./gradlew test`
+`./gradlew test`
 
-### 5. Checkin your changes
-
-If necessary, remove `marklogic-data-hub/ye-olde-project/` and `quick-start/ye-olde-project` before checking in. 
-
+### 5. Create the final build
 ```bash
-git add .
-git commit -m "prepping release 2.0.2"
+./gradlew clean && ./gradlew build -x test
 ```
 
-### 6. Finish the git flow release
-`git flow release finish 2.0.2`
-
-Make sure to tag the release a v2.0.2. The v prefix is important.
-
-### 7. Push all changes/tags
-`git push origin develop master --tags`
-
-### 8. Build & test WAR file
-
-Build it
-
-`gradle build -x test`
-
-Smoke test it. Run the war file and get as far as logging in. This helps verify that the expected files made it into the build. 
-
-`java -jar quick-start/build/libs/quick-start-{version}.war`
-
-### 9. Edit the Release on https://github.com/marklogic-community/marklogic-data-hub/releases
- - click on the "Draft a new release" button
- - edit the newly added release.
- - set the Release Title to the version number "v2.0.2" <- don't forget the v prefix
- - upload the quickstart war file.
- - paste in the latest changes from Changelog
-
-### 10. Push DHF jar to Bintray
+### 6. Push DHF jar to Bintray
 You will need a bintray account. Your account should be a member of the marklogic-community team.
 In order to publish you need an API Key. Get one here: https://bintray.com/profile/edit. Click on API key.  
 Then put the API Key into your `~/.gradle/gradle.properties`
@@ -82,10 +53,10 @@ gradle bintrayUpload
 cd ..
 ```
 
-### 11. Login to bintray and publish the uploaded release
-https://bintray.com/paxtonhare/maven/marklogic-data-hub
+### 7. Login to bintray and publish the uploaded release
+https://bintray.com/marklogic-community/Maven/marklogic-data-hub
 
-### 12. Push Gradle Plugin to cloud
+### 8. Push Gradle Plugin to cloud
 We use a shared marklogic account for this. You must get the api keys for the marklogic account. Contact the labs team for info on the account. 
 
 Once you have the keys, put them in `~/.gradle/gradle.properties`
@@ -98,21 +69,73 @@ Now publish it.
 ```bash
 cd ml-data-hub-plugin
 gradle publishplugins
+cd ..
 ```
 
-### 13. Test the cloud plugin
+### 9. Test the cloud plugin
 Easiest way is to go to the examples/barebones folder.
+```bash
+cd examples/barebones
+```
 
 Then run:
 ```bash
 gradle hubinit
-gradle mlDeploy
+gradle mlDeploy -PmlUsername=admin -PmlPassword=admin
+gradle mlLoadModules -PmlUsername=admin -PmlPassword=admin
+gradle mlUndeploy -PmlUsername=admin -PmlPassword=admin
 etc...
 ```
 
-### 14. email to relevant mailing lists
+#### If the tests fail...
+**IMPORTANT** If the test fail for any reason it's important that you back out the changes from bintray and plugins.gradle.org immediately.
 
-### 15. tweet
+##### To delete a bintray release
+Login to bintray and go to https://bintray.com/marklogic-community/Maven/marklogic-data-hub/${version}/edit <- make sure you go to the appropriate version
+
+There will be a delete button on that page
+
+##### To delete a gradle plugin release
+Login to plugins.gradle.org as the share marklogic account. Go to https://plugins.gradle.org/plugin/com.marklogic.ml-data-hub.
+
+Poke the delete button
+
+### 10. Test the Quickstart war
+```bash
+java -jar quick-start/build/libs/quick-start-{version}.war
+```
+
+Browse to the `examples/online-store` project and do a smoke test.
+
+### 11. Checkin your changes
+
+Assuming your tests of the cloud based applications and the quickstart worked...
+
+If necessary, remove `marklogic-data-hub/ye-olde-project/` and `quick-start/ye-olde-project` before checking in. 
+
+```bash
+git add .
+git commit -m "prepping release 2.0.3"
+```
+
+### 12. Finish the git flow release
+`git flow release finish 2.0.3`
+
+Make sure to tag the release a v2.0.3. **The v prefix is important.**
+
+### 13. Push all changes/tags
+`git push origin develop master --tags`
+
+### 14. Edit the Release on https://github.com/marklogic-community/marklogic-data-hub/releases
+ - go to the new release page: https://github.com/marklogic-community/marklogic-data-hub/releases/edit/v2.0.3 <- use the correct version
+ - set the Release Title to the version number "v2.0.3" <- don't forget the v prefix
+ - upload the quickstart war file.
+ - paste in the latest changes from Changelog
+
+
+### 15. email to relevant mailing lists
+
+### 16. tweet
 Make sure to mention #MarkLogic. Also point to the release page.
 
-### 16. rejoice
+### 17. rejoice
