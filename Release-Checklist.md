@@ -132,10 +132,16 @@ Make sure to tag the release a v2.0.3. **The v prefix is important.**
  - upload the quickstart war file.
  - paste in the latest changes from Changelog
 
+### 15. Update docs branch for DHF website
+ - checkout the docs branch, create a new feature branch off it
+ - make changes to the doc branch as necessary
+ - use jekyll to test what it creates
+ - when done, pull request against the docs branch
+ - on merge, TravisCI should automatically push the built UI to gh-pages
 
-### 15. email to relevant mailing lists
+### 16. email to relevant mailing lists
 
-### 16. tweet
+### 17. tweet
 Make sure to mention #MarkLogic. Also point to the release page.
 
-### 17. rejoice
+### 18. rejoice
