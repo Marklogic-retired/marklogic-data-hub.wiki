@@ -126,22 +126,26 @@ Make sure to tag the release a v2.0.3. **The v prefix is important.**
 ### 13. Push all changes/tags
 `git push origin develop master --tags`
 
-### 14. Edit the Release on https://github.com/marklogic-community/marklogic-data-hub/releases
+### 14. Close/label/milestone all open GH issues
+ - go through the list of github issues and close the ones that were completed in this release
+ - make sure to label and tag them as necessary
+
+### 15. Edit the Release on https://github.com/marklogic-community/marklogic-data-hub/releases
  - go to the new release page: https://github.com/marklogic-community/marklogic-data-hub/releases/edit/v2.0.3 <- use the correct version
  - set the Release Title to the version number "v2.0.3" <- don't forget the v prefix
  - upload the quickstart war file.
  - paste in the latest changes from Changelog
 
-### 15. Update docs branch for DHF website
+### 16. Update docs branch for DHF website
  - checkout the docs branch, create a new feature branch off it
  - make changes to the doc branch as necessary
  - use jekyll to test what it creates
  - when done, pull request against the docs branch
  - on merge, TravisCI should automatically push the built UI to gh-pages
 
-### 16. email to relevant mailing lists
+### 17. email to relevant mailing lists
 
-### 17. tweet
+### 18. tweet
 Make sure to mention #MarkLogic. Also point to the release page.
 
-### 18. rejoice
+### 19. rejoice
