@@ -137,6 +137,7 @@ Make sure to tag the release a v2.0.3. **The v prefix is important.**
  - paste in the latest changes from Changelog
 
 ### 16. Update docs branch for DHF website
+ - generate javadocs from the release branch (if windows, copy build/javadoc into the new docs branch)
  - checkout the docs branch, create a new feature branch off it
  - make changes to the doc branch as necessary
  - use jekyll to test what it creates
