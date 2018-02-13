@@ -83,7 +83,7 @@ Then run:
 gradle hubinit
 gradle mlDeploy -PmlUsername=admin -PmlPassword=admin
 gradle mlLoadModules -PmlUsername=admin -PmlPassword=admin
-gradle mlUndeploy -PmlUsername=admin -PmlPassword=admin
+gradle mlUndeploy -PmlUsername=admin -PmlPassword=admin -Pconfirm=true
 etc...
 ```
 
