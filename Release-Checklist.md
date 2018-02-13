@@ -20,7 +20,7 @@ Tell git flow to set up a release branch.
 
 ### 3. Update ChangeLog. I use a tool called [github_changelog_generator](https://skywinder.github.io/github-changelog-generator/)
 
-First close any github tickets you want the tool to add to the changelog.
+**FIRST** close any github tickets you want the tool to add to the changelog. Since this run counter-intuitive to how one might actually close tickets... there may be a way to get github_changelog_generator to pick up tickets with a certain tag or milestone. Someone should check into that.
 
 Make sure to do the future-release with the version you are going to release. 
 ```bash
