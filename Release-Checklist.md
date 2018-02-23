@@ -1,5 +1,11 @@
 This is a checklist for creating a new DHF release. Make a fresh clone of the repo to use with these steps. 
 
+### 0. Pre-release actions for develop branch
+* Do a dependency check. Update dependencies.md as needed
+* Update Legal Notices for dependencies
+* Verify readme.md and contributing.md are up to date
+* Get confirmation from QA for release
+
 ### 1. Create a git flow release:
 Initialize the git flow plugin. Use the default options. 
 
