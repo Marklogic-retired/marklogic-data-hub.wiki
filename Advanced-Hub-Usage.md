@@ -107,7 +107,7 @@ Like with MLCP you must specify the appropriate transform for the Input Flow to 
 ```
 curl --anyauth --user user:password -T ./my-content -i \
   -H "Content-type: application/xml" \
-  http://localhost:8010/v1/documents?uri=/shakespeare/plays/a_and_c.xml&transform=run-flow&trans:entity-name=YourEntityName&trans:flow=YourFlowName&trans:options={"your":"options"}&trans:job-id=someString
+  http://localhost:8010/v1/documents?uri=/shakespeare/plays/a_and_c.xml&transform=run-flow&trans:entity-name=YourEntityName&trans:flow-name=YourFlowName&trans:options={"your":"options"}&trans:job-id=someString
 ```
 
 ##### The parameters are:
