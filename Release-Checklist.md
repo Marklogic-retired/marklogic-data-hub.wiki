@@ -5,6 +5,7 @@ This is a checklist for creating a new DHF release. Make a fresh clone of the re
 * Update Legal Notices for dependencies
 * Verify readme.md and contributing.md are up to date
 * Get confirmation from QA for release
+* Confirm developer.marklogic.com is pointing to most current resource
 
 ### 1. Create a git flow release:
 Initialize the git flow plugin. Use the default options. 
