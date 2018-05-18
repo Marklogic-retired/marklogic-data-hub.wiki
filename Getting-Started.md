@@ -1,3 +1,3 @@
-The best place to start is with the [Data Hub Quickstart Utility](https://github.com/marklogic-community/marklogic-data-hub/releases). 
+The contents of this page have been superseded by the marklogic-data-hub documentation website. This page will be removed in the future. 
 
-We recommend you follow our [Getting Started Tutorial](https://marklogic-community.github.io/marklogic-data-hub/) to get up and running quickly with the Data Hub Framework Quickstart.
+Please update your bookmarks to use https://marklogic.github.io/marklogic-data-hub/ instead.
