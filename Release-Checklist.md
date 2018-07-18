@@ -25,7 +25,7 @@ Tell git flow to set up a release branch.
   - $dir/examples/*
   - I generally grep for every occurrence of the previous version then update them. You can safely ignore CHANGELOG and quick-start/src/main/ui/app/codemirror/**
 
-### 3. Update ChangeLog. I use a tool called [github_changelog_generator](https://skywinder.github.io/github-changelog-generator/)
+### 3. Update ChangeLog. I use a tool called [github_changelog_generator](https://github.com/github-changelog-generator/github-changelog-generator)
 
 **FIRST** close any github tickets you want the tool to add to the changelog. Since this run counter-intuitive to how one might actually close tickets... there may be a way to get github_changelog_generator to pick up tickets with a certain tag or milestone. Someone should check into that.
 
