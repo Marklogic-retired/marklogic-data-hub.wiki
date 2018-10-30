@@ -16,7 +16,7 @@
 	- [Gradle Tasks](https://marklogic.github.io/marklogic-data-hub/docs/gradle-tasks/) - A list of all the Data Hub Framework's gradle tasks
 	- [Flow Tracing](https://marklogic.github.io/marklogic-data-hub/understanding/flowtracing/) - Turning on and off Flow Tracing; viewing Flow Tracing event
 	- [dhf-lib](https://marklogic.github.io/marklogic-data-hub/docs/server-side/) - Documentation for the dhf.xqy library that provides functions to plugins
-3. Learn about [[Advanced Data Usage]].
+3. Learn about [[Advanced Hub Usage]].
 4. Deploy and configure using Gradle: [[Hub ml-gradle Use]].
 
 ---
