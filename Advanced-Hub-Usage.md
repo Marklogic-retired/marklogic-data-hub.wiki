@@ -1,8 +1,6 @@
-Are you ready to move beyond the QuickStart?
-
 # Using the Hub from your Java Project
 
-If you are using gradle to manage your Java Project you can include a dependency on the Hub in your build.gradle like so:
+If you are using Gradle to manage your Java Project you can include a dependency on the Hub in your build.gradle like so:
 
 **Gradle**
 
@@ -31,15 +29,15 @@ dependencies {
 </dependency>
 ```
 
-# Using gradle to manage the Hub
+# Using Gradle to manage the Hub
 
-The Data Hub Framework allows you to fully manage everything from gradle. An initialized Hub project includes the ml-data-hub gradle plugin in build.gradle for this purpose. To see all the available commands simply run:
+The Data Hub Framework allows you to fully manage everything from Gradle. An initialized Hub project includes the ml-data-hub Gradle plugin in build.gradle for this purpose. To see all the available commands simply run:
 
 ```bash
 gradle tasks
 ```
 
-Or you can view the list of [All ml-gradle Tasks](https://github.com/marklogic-community/ml-gradle/wiki/All-tasks) on the ml-gradle github wiki.
+Or you can view the list of [All ml-gradle Tasks](https://github.com/marklogic-community/ml-gradle/wiki/Task-reference) on the ml-gradle github wiki.
 
 Here are some common Tasks:
 - Install the Hub: `gradle mlDeploy`
@@ -100,7 +98,7 @@ All of the parameters should be stuffed into the transform_param option as a com
  - **flow-name** - the name of the flow
  - **job-id** - a job id. any string is legit
 
-### 2. Via the [MarkLogic REST API](https://docs.marklogic.com/REST/PUT/v1/documents)
+### 2. Via the [MarkLogic REST API](https://docs.marklogic.com/REST/)
 
 Like with MLCP you must specify the appropriate transform for the Input Flow to be executed. A sample Curl statement might look like:
 
@@ -180,7 +178,7 @@ docMgr.write(uri, new StringHandle(doc), runFlow);
 
 ### 2. Use Gradle
 
-The ml-data-hub gradle plugin lets you do Hub stuff from the gradle command line. To run a flow:
+The ml-data-hub Gradle plugin lets you do Hub stuff from the Gradle command line. To run a flow:
 
 ```bash
 gradle hubRunFlow \
@@ -193,7 +191,7 @@ gradle hubRunFlow \
   -PshowOptions=(true|false)
 ```
 
-See [The Gradle Task Docs](https://github.com/marklogic-community/marklogic-data-hub/wiki/Gradle-Tasks#hubrunflow) for more details about the parameter.
+See [The Gradle Task Docs](https://marklogic.github.io/marklogic-data-hub/docs/gradle-tasks/) for more details about the parameter.
 
 ### 3. REST Only
 
