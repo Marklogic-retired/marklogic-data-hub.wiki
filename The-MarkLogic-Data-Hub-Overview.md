@@ -22,8 +22,8 @@ That's about it to start! You'll then have a working Data Hub. Read up on how to
 First thing is first. Load all of your data into MarkLogic... every last bit. Upon ingest, data is stored in a staging area. Data can be loaded via:
 
 - [MarkLogic Content Pump](https://docs.marklogic.com/guide/mlcp) - a Java command-line utility for ingesting content into MarkLogic.
-- [MarkLogic Java Client API](https://github.com/marklogic/java-client-api) - A Java API for interacting with MarkLogic
-- [REST APIs](https://docs.marklogic.com/guide/rest-dev/documents#id_11953) - MarkLogic exposes RESTful APIs for loading content
+- [MarkLogic Java Client API](https://docs.marklogic.com/javadoc/client/index.html) - A Java API for interacting with MarkLogic
+- [REST APIs](https://docs.marklogic.com/guide/rest-dev/) - MarkLogic exposes RESTful APIs for loading content
 
 ### Harmonize
 Now that the data is loaded into the Staging area you will want to harmonize it. This can be as simple as keeping the data as-is or as involved as you want to make it. Some common actions that can be performed as part of the conformance step are:
