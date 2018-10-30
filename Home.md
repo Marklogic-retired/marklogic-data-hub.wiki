@@ -1,17 +1,22 @@
-Welcome to the MarkLogic Data Hub Framework wiki.
+---
 
-# Getting Started with the Data Hub
+**NOTE:** Information in this wiki has been moved to the [official Data Hub Frameworks documentation](https://marklogic.github.io/marklogic-data-hub/).
 
-We recommend you follow our [Getting Started Tutorial](https://marklogic.github.io/marklogic-data-hub/) to get up and running quickly with the Data Hub Framework.
+---
 
-# Advanced Data Hub Usage
+# Getting Started with the Data Hub Framework
+1. Go through the [Getting Started Tutorial](https://marklogic.github.io/marklogic-data-hub/) to quickly become oriented with the Data Hub Framework.
+2. Read through the documentation for the basic Data Hub.
+	- [[The MarkLogic Data Hub Overview]] - An overview of the Data Hub.
+	- [How It Works](https://marklogic.github.io/marklogic-data-hub/understanding/how-it-works) - read about how the Data Hub Framework works.
+	- [Project Directory Structure](https://marklogic.github.io/marklogic-data-hub/understanding/project-structure/) - Understand the Hub's directory structure.
+	- [[Plugin Modules]] - Details on the plugin structure/format.
+	- [[Overall Data Flow]]
+	- [[Hub Components]]
+	- [Gradle Tasks](https://marklogic.github.io/marklogic-data-hub/docs/gradle-tasks/) - A list of all the Data Hub Framework's gradle tasks
+	- [Flow Tracing](https://marklogic.github.io/marklogic-data-hub/understanding/flowtracing/) - Turning on and off Flow Tracing; viewing Flow Tracing event
+	- [dhf-lib](https://marklogic.github.io/marklogic-data-hub/docs/server-side/) - Documentation for the dhf.xqy library that provides functions to plugins
+3. Learn about [[Advanced Data Usage]].
+4. Deploy and configure using Gradle: [[Hub ml-gradle Use]].
 
-Are you ready to move beyond the QuickStart?
-
-[[Advanced Hub Usage]]
-
-# Hub Documentation
-[[Hub Basics]]
-
-# Deploying and configuring beyond the basics
-[[Hub ml-gradle Use]]
+---
